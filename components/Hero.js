@@ -44,7 +44,7 @@ export default function Hero() {
 </h1>
 
       <p className="reveal-up mt-7 max-w-xl text-[15px] md:text-[17px] leading-7 text-[#69655e] text-justify capitalize sm:mt-8 sm:leading-8">
-        Full Stack Web Developer building modern, responsive web applications with intuitive frontend interfaces and reliable backend systems.
+        Rajat Mishra is a Full Stack Developer in Lucknow, India, building modern web applications with React.js, Next.js, JavaScript, PHP, Laravel, and MySQL.
       </p>
 
       {/* Action buttons */}

@@ -82,7 +82,7 @@ export default function About() {
 
         {/* Description */}
         <p className="mt-4 max-w-2xl text-[16px] md:text-[17px] text-justify  capitalize leading-8 text-[#69635d] sm:leading-9">
-          I combine frontend expertise with backend development to build modern, responsive web applications. I focus on clean code, intuitive user experiences, and reliable solutions that solve real-world problems
+          As a Full Stack Developer in Lucknow, I build modern, responsive applications with React.js and Next.js on the frontend and PHP, Laravel, and MySQL on the backend. My focus is clean code, intuitive user experiences, and reliable solutions to real-world problems.
         </p>
 
 
