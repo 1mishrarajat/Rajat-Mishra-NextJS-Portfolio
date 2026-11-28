@@ -10,36 +10,37 @@ import WhyWorkWithMe from "@/components/WhyWorkWithMe";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
-export default function Home() {
-  const personSchema = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Rajat Mishra",
-    url: "https://rajat-mishra-portfolio.vercel.app/",
-    jobTitle: "Full Stack Developer",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Lucknow",
-      addressRegion: "Uttar Pradesh",
-      addressCountry: "IN",
-    },
-    knowsAbout: [
-      "React.js",
-      "Next.js",
-      "JavaScript",
-      "PHP",
-      "Laravel",
-      "CodeIgniter",
-      "MySQL",
-      "WordPress",
-      "Magento",
-    ],
-    sameAs: [
-      "https://www.linkedin.com/in/rajat-mishra-6a0822255/",
-      "https://github.com/1mishrarajat",
-    ],
-  };
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Rajat Mishra",
+  url: "https://rajat-mishra-portfolio.vercel.app/",
+  jobTitle: "Full Stack Developer",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Lucknow",
+    addressRegion: "Uttar Pradesh",
+    addressCountry: "IN",
+  },
+  knowsAbout: [
+    "Full Stack Development",
+    "React.js",
+    "Next.js",
+    "JavaScript",
+    "PHP",
+    "Laravel",
+    "CodeIgniter",
+    "MySQL",
+    "WordPress",
+    "Magento",
+  ],
+  sameAs: [
+    "https://www.linkedin.com/in/rajat-mishra-6a0822255/",
+    "https://github.com/1mishrarajat",
+  ],
+};
 
+export default function Home() {
   return (
     <>
       <script

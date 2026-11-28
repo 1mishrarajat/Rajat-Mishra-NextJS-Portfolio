@@ -36,15 +36,15 @@ export default function Hero() {
         Hello, I&apos;m Rajat Mishra <span className="ml-1">✦</span>
       </p>
 
-     <h1 className="display-font reveal-up max-w-full whitespace-nowrap text-[clamp(1.65rem,9.1vw,6.8rem)] font-medium leading-[0.94] tracking-[-0.055em] capitalize sm:whitespace-normal">
-  I build digital{" "}
-  <span className="italic text-[#b65c3a]">
-    Solutions.
-  </span>
-</h1>
+      <h1 className="display-font reveal-up max-w-full text-[clamp(2rem,6vw,5rem)] font-medium leading-[1.02] tracking-[-0.055em] text-[#171717]">
+        Full Stack Developer in
+        <span className="ml-2 font-serif italic font-medium text-[#b65c3a]">
+          Lucknow, India
+        </span>
+      </h1>
 
-      <p className="reveal-up mt-7 max-w-xl text-[15px] md:text-[17px] leading-7 text-[#69655e] text-justify capitalize sm:mt-8 sm:leading-8">
-        Rajat Mishra is a Full Stack Developer in Lucknow, India, building modern web applications with React.js, Next.js, JavaScript, PHP, Laravel, and MySQL.
+      <p className="reveal-up mt-7 max-w-xl text-[15px] leading-7 text-[#69655e] text-justify md:text-[17px] sm:mt-8 sm:leading-8">
+        I&apos;m Rajat Mishra, a Full Stack Developer based in Lucknow, India. I specialize in building modern, responsive and scalable web applications using React.js, Next.js, JavaScript, PHP, Laravel and MySQL.
       </p>
 
       {/* Action buttons */}
