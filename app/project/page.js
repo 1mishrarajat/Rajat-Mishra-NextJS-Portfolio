@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 
-const projects = [
+const existingProjects = [
   { title: "Journal System", category: "Publication Platform", description: "A publishing platform with reusable interfaces, multiple theme variations, and responsive workflows.", stack: ["React.js", "CodeIgniter 4", "MySQL"], image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=85", url: "https://default-theme.openjournalcloud.com/", extraLinks: [{ label: "Classic theme", url: "https://classic-theme.openjournalcloud.com/" }] },
   { title: "Car Insurance System", category: "Web Application", description: "A responsive insurance application built around a clear and accessible customer experience.", stack: ["Next.js", "PHP"], image: "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1400&q=85", url: "https://car-insurance-omega.vercel.app/" },
   { title: "Aldhaif Transport", category: "Business Website", description: "A polished, responsive business website with WordPress theme customization and performance improvements.", stack: ["WordPress", "PHP", "JavaScript"], image: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1400&q=85", url: "https://aldhaiftransport.ae/" },
@@ -51,6 +51,46 @@ image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format
   url: "https://freelancemart-ecommerce.vercel.app/",
 },
 ];
+
+const projectShowcases = [
+  "/images/projects/journal-system-showcase.webp",
+  "/images/projects/car-insurance-showcase.webp",
+  "/images/projects/aldhaif-transport-showcase.webp",
+  "/images/projects/hillside-family-medicine-showcase.webp",
+  "/images/projects/thermoglaze-showcase.webp",
+  "/images/projects/paudhshala-showcase.webp",
+  "/images/projects/web-scraping-store-showcase.webp",
+  "/images/projects/home-furniture-showcase.webp",
+  "/images/projects/diamond-king-tools-showcase.webp",
+  "/images/projects/invoice-scheduler-showcase.webp",
+  "/images/projects/vdesis-events-showcase.webp",
+  "/images/projects/school-education-platform-showcase.webp",
+  "/images/projects/online-journal-platform-showcase.webp",
+  "/images/projects/freelancemart-showcase.webp",
+];
+
+const projects = existingProjects.map((project, index) => ({
+  ...project,
+  image: projectShowcases[index],
+  imageAlt: `${project.title} responsive website showcase`,
+  description:
+    project.description ||
+    "An eCommerce marketplace connecting clients with freelancers and service providers.",
+}));
+
+projects.push(
+ 
+  {
+    title: "Portfolio Website",
+    category: "Personal Website",
+    description:
+      "A personal portfolio presenting selected work, skills, experience, and ways to get in touch.",
+    stack: ["Next.js", "React.js", "Tailwind CSS"],
+    image: "/images/projects/portfolio-showcase.webp",
+    imageAlt: "Responsive personal developer portfolio website showcase",
+    url: "https://rajat-mishra-portfolio.vercel.app/",
+  }
+);
 
 export default function ProjectPage() {
   return (
@@ -159,20 +199,18 @@ export default function ProjectPage() {
               <p className="text-sm text-[#81766D]">{projects.length} projects · Web, commerce, and applications</p>
             </div>
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {projects.map((project, index) => (
+              {projects.map((project) => (
                 <article key={project.title} className="group flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-[#E6D9CE] bg-[#FFFCF8] transition-all duration-300 hover:-translate-y-1 hover:border-[#CFA38E] hover:shadow-[0_22px_55px_rgba(55,35,20,0.09)]">
-                  <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.title}`} className="relative block aspect-[16/10] overflow-hidden bg-[#EDE1D6]">
-                    <Image src={project.image} alt={`${project.title} project preview`} fill sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#241B16]/60 via-transparent to-transparent" />
-                    <span className="absolute left-4 top-4 rounded-full border border-white/50 bg-[#FCF8F3]/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#92553D]">{project.category}</span>
-                    <span className="absolute bottom-4 right-4 font-serif text-4xl italic text-white/80">{String(index + 1).padStart(2, "0")}</span>
-                  </a>
+                  <div className="relative block aspect-[16/10] overflow-hidden bg-[#F4EEE8]">
+                    <Image src={project.image} alt={project.imageAlt} fill sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw" quality={85} className="object-contain transition-transform duration-700 group-hover:scale-[1.02]" />
+                  </div>
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <div className="flex items-start justify-between gap-3"><h3 className="display-font text-2xl leading-tight tracking-tight">{project.title}</h3><a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E6D9CE] text-[#A65A3C] transition-all hover:border-[#B65C3A] hover:bg-[#B65C3A] hover:text-white"><ArrowUpRight size={17} /></a></div>
+                    <div className="mb-2 flex items-center justify-between gap-3"><span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A65A3C]">{project.category}</span>{project.url && <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E6D9CE] text-[#A65A3C] transition-all hover:border-[#B65C3A] hover:bg-[#B65C3A] hover:text-white"><ArrowUpRight size={17} /></a>}</div>
+                    <h3 className="display-font text-2xl leading-tight tracking-tight">{project.title}</h3>
                     <p className="mt-3 text-sm leading-7 text-[#71675F]">{project.description}</p>
-                    <div className="mt-5 flex flex-wrap gap-2">{project.stack.map((item) => <span key={item} className="rounded-full border border-[#E9DED4] bg-[#F8F1EA] px-2.5 py-1.5 text-[11px] text-[#766C64]">{item}</span>)}</div>
+                    {project.stack.length > 0 && <div className="mt-5 flex flex-wrap gap-2">{project.stack.map((item) => <span key={item} className="rounded-full border border-[#E9DED4] bg-[#F8F1EA] px-2.5 py-1.5 text-[11px] text-[#766C64]">{item}</span>)}</div>}
                     {project.extraLinks?.length > 0 && <div className="mt-4 flex flex-wrap gap-4">{project.extraLinks.map((link) => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-[#A65A3C] hover:text-[#20201E]">{link.label}</a>)}</div>}
-                    <a href={project.url} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 border-t border-[#E9DED4] pt-4 text-sm font-semibold text-[#A65A3C] transition-colors hover:text-[#20201E]">View live project<ArrowUpRight size={15} /></a>
+                    {project.url && <a href={project.url} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 border-t border-[#E9DED4] pt-4 text-sm font-semibold text-[#A65A3C] transition-colors hover:text-[#20201E]">View live project<ArrowUpRight size={15} /></a>}
                   </div>
                 </article>
               ))}

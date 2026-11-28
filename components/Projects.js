@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 
-const projects = [
+const existingProjects = [
   { title: "Journal System", category: "Publication Platform", description: "A publishing platform with reusable interfaces, multiple theme variations, and responsive workflows.", stack: ["React.js", "CodeIgniter 4", "MySQL"], image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=85", url: "https://default-theme.openjournalcloud.com/", extraLinks: [{ label: "Classic theme", url: "https://classic-theme.openjournalcloud.com/" }] },
   { title: "Car Insurance System", category: "Web Application", description: "A responsive insurance application built around a clear and accessible customer experience.", stack: ["Next.js", "PHP"], image: "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1400&q=85", url: "https://car-insurance-omega.vercel.app/" },
   { title: "Aldhaif Transport", category: "Business Website", description: "A polished, responsive business website with WordPress theme customization and performance improvements.", stack: ["WordPress", "PHP", "JavaScript"], image: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1400&q=85", url: "https://aldhaiftransport.ae/" },
@@ -43,6 +43,53 @@ image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format
   url: "https://clprj.com/journal",
 },
 ];
+
+const projectShowcases = [
+  "/images/projects/journal-system-showcase.webp",
+  "/images/projects/car-insurance-showcase.webp",
+  "/images/projects/aldhaif-transport-showcase.webp",
+  "/images/projects/hillside-family-medicine-showcase.webp",
+  "/images/projects/thermoglaze-showcase.webp",
+  "/images/projects/paudhshala-showcase.webp",
+  "/images/projects/web-scraping-store-showcase.webp",
+  "/images/projects/home-furniture-showcase.webp",
+  "/images/projects/diamond-king-tools-showcase.webp",
+  "/images/projects/invoice-scheduler-showcase.webp",
+  "/images/projects/vdesis-events-showcase.webp",
+  "/images/projects/school-education-platform-showcase.webp",
+  "/images/projects/online-journal-platform-showcase.webp",
+];
+
+const projects = existingProjects.map((project, index) => ({
+  ...project,
+  image: projectShowcases[index],
+  imageAlt: `${project.title} responsive website showcase`,
+}));
+
+projects.push(
+  {
+    title: "FreelanceMart eCommerce Marketplace",
+    category: "eCommerce Marketplace",
+    description:
+      "An eCommerce marketplace connecting clients with freelancers and service providers.",
+    stack: ["Next.js", "React.js", "Tailwind CSS", "API Integration"],
+    image: "/images/projects/freelancemart-showcase.webp",
+    imageAlt: "FreelanceMart freelancer marketplace shown across desktop and mobile devices",
+    url: "https://freelancemart-ecommerce.vercel.app/",
+  },
+
+  {
+    title: "Portfolio Website",
+    category: "Personal Website",
+    description:
+      "A personal portfolio presenting selected work, skills, experience, and ways to get in touch.",
+    stack: ["Next.js", "React.js", "Tailwind CSS"],
+    image: "/images/projects/portfolio-showcase.webp",
+    imageAlt: "Responsive personal developer portfolio website showcase",
+    url: "https://rajat-mishra-portfolio.vercel.app/",
+  }
+);
+
 export default function Projects() {
   const [projectIndex, setProjectIndex] = useState(0);
   const nextProject = () => setProjectIndex((current) => (current + 1) % projects.length);
@@ -115,44 +162,17 @@ export default function Projects() {
         <div className="grid lg:grid-cols-[1.2fr_0.8fr]">
 
           {/* Project image */}
-          <div className="group relative aspect-[16/11] overflow-hidden bg-[#242424] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[540px]">
+          <div className="group relative aspect-[16/10] overflow-hidden bg-[#f4eee8] lg:aspect-auto lg:min-h-[500px]">
             <Image
               key={project.image}
               src={project.image}
-              alt={project.title}
+              alt={project.imageAlt}
               fill
               priority={projectIndex === 0}
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
+              quality={85}
+              className="object-contain transition-transform duration-700 group-hover:scale-[1.02]"
               sizes="(max-width: 1024px) 100vw, 60vw"
             />
-
-            {/* Image overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-
-            {/* Category badge */}
-            <div className="absolute left-5 top-5 sm:left-7 sm:top-7">
-              <span className="inline-flex rounded-full border border-white/20 bg-black/30 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-xl sm:text-xs">
-                {project.category}
-              </span>
-            </div>
-
-            {/* Project number */}
-            <div className="absolute bottom-5 right-5 sm:bottom-7 sm:right-7">
-              <span className="font-serif text-6xl italic leading-none text-white/35 sm:text-7xl">
-                {String(projectIndex + 1).padStart(2, "0")}
-              </span>
-            </div>
-
-            {/* Open live project */}
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open ${project.title} live website in a new tab`}
-              className="absolute bottom-5 left-5 grid h-12 w-12 place-items-center rounded-full bg-white text-[#171717] shadow-xl transition-transform duration-300 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b65c3a] sm:bottom-7 sm:left-7"
-            >
-              <ExternalLink size={18} />
-            </a>
           </div>
 
           {/* Project details */}
@@ -161,9 +181,14 @@ export default function Projects() {
             <div>
               {/* Project metadata */}
               <div className="flex items-center justify-between gap-3">
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#d98b6d] sm:text-xs">
-                  Featured Project
-                </span>
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#d98b6d] sm:text-xs">
+                    Featured Project
+                  </span>
+                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[10px] font-medium text-white/60">
+                    {project.category}
+                  </span>
+                </div>
 
                 <span className="shrink-0 text-xs tracking-[0.15em] text-white/40">
                   {String(projectIndex + 1).padStart(2, "0")} /{" "}
@@ -182,7 +207,7 @@ export default function Projects() {
               </p>
 
               {/* Technology stack */}
-              <div className="mt-7">
+              {project.stack.length > 0 && <div className="mt-7">
                 <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
                   Tech Stack
                 </p>
@@ -197,14 +222,12 @@ export default function Projects() {
                     </span>
                   ))}
                 </div>
-              </div>
+              </div>}
 
               {/* Additional project links */}
-              {"links" in project &&
-                project.links &&
-                project.links.length > 0 && (
+              {project.extraLinks?.length > 0 && (
                   <div className="mt-6 flex flex-wrap gap-2">
-                    {project.links.map((link) => (
+                    {project.extraLinks.map((link) => (
                       <a
                         key={link.url}
                         href={link.url}
@@ -223,18 +246,23 @@ export default function Projects() {
             {/* Project footer */}
             <div className="mt-8 border-t border-white/10 pt-6 sm:mt-10">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex w-fit items-center gap-3 rounded-full bg-[#b65c3a] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#c96d49] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d98b6d] focus-visible:ring-offset-2 focus-visible:ring-offset-[#171717]"
-                >
-                  View  project
-
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                    <ArrowUpRight size={14} />
+                {project.url ? (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex w-fit items-center gap-3 rounded-full bg-[#b65c3a] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#c96d49] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d98b6d] focus-visible:ring-offset-2 focus-visible:ring-offset-[#171717]"
+                  >
+                    View project
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <ArrowUpRight size={14} />
+                    </span>
+                  </a>
+                ) : (
+                  <span className="inline-flex w-fit items-center rounded-full border border-white/10 px-5 py-3 text-sm font-semibold text-white/60">
+                    Project showcase
                   </span>
-                </a>
+                )}
 
                 {/* Project indicators */}
                 <div
