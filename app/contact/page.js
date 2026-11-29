@@ -9,8 +9,10 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   CheckCircle2,
+  Github,
   Mail,
   MapPin,
+  Linkedin,
   MessageCircle,
   Send,
   Sparkles,
@@ -298,6 +300,7 @@ const handleSubmit = async (event) => {
                       rel="noreferrer"
                       className="group inline-flex items-center gap-2 rounded-full border border-[#E1D3C7] bg-white/60 px-5 py-3 text-sm font-medium transition duration-300 hover:border-[#A95739] hover:bg-[#A95739] hover:text-white"
                     >
+                      <Github size={16} aria-hidden="true" />
                       GitHub
                       <ArrowUpRight
                         size={15}
@@ -311,6 +314,7 @@ const handleSubmit = async (event) => {
                       rel="noreferrer"
                       className="group inline-flex items-center gap-2 rounded-full border border-[#E1D3C7] bg-white/60 px-5 py-3 text-sm font-medium transition duration-300 hover:border-[#A95739] hover:bg-[#A95739] hover:text-white"
                     >
+                      <Linkedin size={16} aria-hidden="true" />
                       LinkedIn
                       <ArrowUpRight
                         size={15}

@@ -14,6 +14,12 @@ export const metadata: Metadata = {
   description:
     "Rajat Mishra is a Full Stack Developer based in Lucknow, India, specializing in React.js, Next.js, JavaScript, PHP, Laravel, CodeIgniter, WordPress, Magento and MySQL. Explore his portfolio, projects and experience.",
 
+  icons: {
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+    apple: "/favicon.svg",
+  },  
+
   alternates: {
     canonical: "/",
   },
