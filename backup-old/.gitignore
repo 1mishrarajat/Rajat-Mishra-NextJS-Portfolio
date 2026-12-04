@@ -1,0 +1,12 @@
+ node_modules
+.next
+out
+.env*
+*.log
+.DS_Store
+.vscode
+.idea
+node_modules
+
+.vercel
+.env*

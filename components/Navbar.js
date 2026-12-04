@@ -1,212 +1,147 @@
 "use client";
 
-import { ArrowUpRight, Menu, X, BriefcaseBusiness } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
+
+const navItems = [
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Projects", href: "/project" },
+  { label: "Experience", href: "/experience" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
+];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
 
-  const navItems = ["About", "Services", "Projects", "Experience", "Contact", "Blog"];
+  const isActive = (href) => {
+    if (href === "/blog") return pathname?.startsWith("/blog");
+    if (href === "/project") return pathname === "/project" || pathname === "/projects";
+    return pathname === href;
+  };
 
   return (
-    <header className="fixed left-0 right-0 top-0 z-50 border-b border-black/5 bg-[#f8f5ef]/90 backdrop-blur-xl">
+    <header className="fixed left-0 right-0 top-0 z-50 border-b border-[#dce5f0] bg-white/90 shadow-[0_4px_24px_-12px_rgba(0,90,156,0.12)] backdrop-blur-xl">
       <div className="container-page relative flex h-[76px] items-center justify-between">
-
-        {/* Logo */}
-        <a
+        {/* Brand */}
+        <Link
           href="/"
           aria-label="Rajat Mishra - Home"
           className="group z-10 flex shrink-0 items-center gap-3"
         >
-          <span className="grid h-10 w-10 place-items-center rounded-full bg-[#171717] text-sm font-bold text-white transition-transform duration-300 group-hover:rotate-6">
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-[#005a9c] to-[#003b6b] text-xs font-bold tracking-wider text-white shadow-[0_6px_16px_-4px_rgba(0,90,156,0.45)] transition-transform duration-300 group-hover:scale-105">
             RM
           </span>
 
-          <span className="hidden text-sm font-semibold tracking-tight text-[#171717] sm:block">
-            Rajat Mishra
-          </span>
-        </a>
+          <div className="hidden sm:block">
+            <span className="block text-sm font-bold tracking-tight text-[#071426]">
+              Rajat Mishra
+            </span>
+            <span className="mono-font block text-[10px] font-medium uppercase tracking-[0.14em] text-[#005a9c]">
+              Full Stack Dev
+            </span>
+          </div>
+        </Link>
 
         {/* Desktop Navigation */}
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-8 text-sm font-medium md:flex"
+          className="hidden items-center gap-1 rounded-full border border-[#dce5f0] bg-[#f3f6fa]/90 p-1 text-sm font-medium md:flex"
         >
-          {navItems.map((item) => (
-            <a
-              key={item}
-              href={item === "Projects" ? "/project" : `/${item.toLowerCase()}`}
-              className="transition-colors duration-300 hover:text-[#b65c3a]"
-            >
-              {item}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
+                className={`rounded-full px-4 py-1.5 transition-all duration-200 ${
+                  active
+                    ? "bg-[#005a9c] font-semibold text-white shadow-[0_4px_12px_-3px_rgba(0,90,156,0.45)]"
+                    : "text-[#43556b] hover:text-[#005a9c]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Desktop CTA */}
-        <a
-          href="/contact"
-          className="hidden items-center gap-2 rounded-full bg-[#171717] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#b65c3a] md:flex"
-        >
-          Let's talk
-          <ArrowUpRight size={16} />
-        </a>
+        <div className="hidden items-center gap-3 md:flex">
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#005a9c] to-[#004478] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(0,90,156,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-6px_rgba(0,90,156,0.6)]"
+          >
+            Let&apos;s talk
+            <ArrowUpRight size={15} />
+          </Link>
+        </div>
 
-        {/* Centered Animated Badge — Mobile Only */}
-  {/* Centered Animated Badge — Mobile Only */}
-<div className="absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 md:hidden">
-  <a
-    href="/contact"
-    aria-label="Available for work — Contact Rajat Mishra"
-    className="available-badge group relative inline-flex cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-full border border-[#b65c3a]/20 bg-gradient-to-r from-[#fffaf5] via-[#fff4eb] to-[#fffaf5] px-3 py-2 shadow-[0_5px_20px_rgba(182,92,58,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] transition-all duration-300 hover:border-[#b65c3a]/40 hover:shadow-[0_8px_28px_rgba(182,92,58,0.22)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b65c3a] sm:px-4 sm:py-2.5"
-  >
-    {/* Animated Briefcase Icon */}
-    <span className="badge-icon relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#b65c3a]/10 text-[#b65c3a]">
-      <span className="icon-pulse absolute inset-0 rounded-full bg-[#b65c3a]/15" />
+        {/* Mobile Status Pill */}
+        <div className="flex items-center gap-2 md:hidden">
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 rounded-full border border-[#c8ddf0] bg-[#edf4fa] px-3 py-1.5 text-xs font-semibold text-[#004478]"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-50" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
+            </span>
+            Available
+          </Link>
 
-      <BriefcaseBusiness
-        size={16}
-        strokeWidth={2}
-        className="relative z-10"
-      />
-    </span>
-
-    {/* Badge Text */}
-    <span className="whitespace-nowrap text-[15px] font-semibold tracking-[-0.02em] text-[#8f452d]">
-      Available for work
-    </span>
-
-    {/* Animated Shine */}
-    <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
-      <span className="badge-shine absolute left-[-50%] top-0 h-full w-1/3 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/80 to-transparent" />
-    </span>
-  </a>
-</div>
-
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((open) => !open)}
-          className="z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-black/10 text-[#171717] transition-colors duration-300 hover:bg-[#eee5da] md:hidden"
-        >
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
+          <button
+            type="button"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#dce5f0] bg-white text-[#071426] transition-colors hover:bg-[#f3f6fa]"
+          >
+            {menuOpen ? <X size={19} /> : <Menu size={19} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Dropdown */}
       {menuOpen && (
-        <div className="animate-menu border-t border-black/5 bg-[#f8f5ef]/95 px-5 py-5 backdrop-blur-xl md:hidden">
+        <div className="border-t border-[#dce5f0] bg-white/95 px-5 py-5 backdrop-blur-xl md:hidden">
           <nav
             aria-label="Mobile navigation"
-            className="container-page flex flex-col gap-4 text-base"
+            className="container-page flex flex-col gap-1.5 text-base"
           >
-            {navItems.map((item) => (
-              <a
-                key={item}
-                href={item === "Projects" ? "/project" : `/${item.toLowerCase()}`}
-                onClick={() => setMenuOpen(false)}
-                className="border-b border-black/10 pb-3 transition-colors duration-300 hover:text-[#b65c3a]"
-              >
-                {item}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={`rounded-xl px-3.5 py-2.5 font-medium transition-colors ${
+                    active
+                      ? "bg-[#edf4fa] font-semibold text-[#005a9c]"
+                      : "text-[#43556b] hover:bg-[#f3f6fa] hover:text-[#071426]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
 
-            <a
+            <Link
               href="/contact"
               onClick={() => setMenuOpen(false)}
-              className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#171717] px-5 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#b65c3a]"
+              className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#005a9c] to-[#004478] px-5 py-3 text-sm font-semibold text-white shadow-md"
             >
-              Let's talk
+              Let&apos;s talk
               <ArrowUpRight size={16} />
-            </a>
+            </Link>
           </nav>
         </div>
       )}
-
-      {/* Animations */}
-      <style jsx>{`
-        .available-badge {
-          animation: badge-float 3.5s ease-in-out infinite;
-        }
-
-        .badge-icon {
-          transition:
-            transform 0.3s ease,
-            background-color 0.3s ease;
-        }
-
-        .available-badge:hover .badge-icon {
-          transform: rotate(-8deg) scale(1.08);
-          background-color: rgba(182, 92, 58, 0.16);
-        }
-
-        .icon-pulse {
-          animation: icon-pulse 2.4s ease-out infinite;
-        }
-
-        .badge-shine {
-          animation: badge-shine 4.5s ease-in-out infinite;
-        }
-
-        .animate-menu {
-          animation: menu-enter 0.25s ease-out both;
-        }
-
-        @keyframes badge-float {
-          0%,
-          100% {
-            transform: translateY(0);
-          }
-          50% {
-            transform: translateY(-3px);
-          }
-        }
-
-        @keyframes icon-pulse {
-          0% {
-            opacity: 0.7;
-            transform: scale(0.8);
-          }
-          70%,
-          100% {
-            opacity: 0;
-            transform: scale(1.65);
-          }
-        }
-
-        @keyframes badge-shine {
-          0%,
-          65%,
-          100% {
-            left: -50%;
-          }
-          35% {
-            left: 130%;
-          }
-        }
-
-        @keyframes menu-enter {
-          from {
-            opacity: 0;
-            transform: translateY(-8px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .available-badge,
-          .icon-pulse,
-          .badge-shine,
-          .animate-menu {
-            animation: none;
-          }
-        }
-      `}</style>
     </header>
   );
 }

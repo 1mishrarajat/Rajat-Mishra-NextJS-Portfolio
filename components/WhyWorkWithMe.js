@@ -1,105 +1,93 @@
-import { ArrowUpRight, Check, ChevronLeft, ChevronRight, ArrowLeft, ArrowRight, Code2, ExternalLink, Github, Layers3, Mail, Menu, Sparkles, X } from "lucide-react";
+import { Check } from "lucide-react";
 
+const benefits = [
+  {
+    number: "01",
+    title: "Responsive-first",
+    text: "Interfaces engineered to feel intentional across mobile, tablet, laptop, and desktop viewports.",
+  },
+  {
+    number: "02",
+    title: "Clean architecture",
+    text: "Reusable components and readable backend modules designed for straightforward maintenance and scaling.",
+  },
+  {
+    number: "03",
+    title: "Business-focused",
+    text: "Pragmatic UI and engineering choices aligned with user workflows and measurable product goals.",
+  },
+  {
+    number: "04",
+    title: "Seamless API integration",
+    text: "Frontend experiences reliably wired to server-side logic, databases, and external services.",
+  },
+  {
+    number: "05",
+    title: "CMS & e-commerce",
+    text: "Hands-on experience customizing WordPress, Magento 2, Hyvä themes, and Shopify storefronts.",
+  },
+  {
+    number: "06",
+    title: "Performance-minded",
+    text: "Lightweight implementations focused on fast load times, accessibility, and clean SEO structure.",
+  },
+];
 
 export default function WhyWorkWithMe() {
   return (
-<section className="relative overflow-hidden bg-[#b65c3a] py-12 text-white">
-  {/* Background decoration */}
-  <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full border border-white/10" />
-  <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full border border-white/10" />
-  <div className="pointer-events-none absolute -bottom-40 -left-40 h-[30rem] w-[30rem] rounded-full bg-black/[0.06]" />
+    <section className="relative overflow-hidden bg-gradient-to-br from-[#003c6b] via-[#005a9c] to-[#08254a] py-16 text-white sm:py-20">
+      <div
+        aria-hidden="true"
+        className="grid-paper-dark pointer-events-none absolute inset-0 opacity-45"
+      />
 
-  <div className="container-page relative">
-    {/* Section heading */}
-    <div className="grid gap-8 lg:grid-cols-[0.65fr_1.8fr] lg:gap-16">
-      <div>
-        <div className="flex items-center gap-4">
-          <span className="h-px w-10 bg-white/60" />
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-white/75">
-            Why work with me?
-          </p>
+      <div className="container-page relative">
+        <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
+          <div>
+            <div className="flex items-center gap-3">
+              <span className="h-[2px] w-8 rounded-full bg-[#7dd3fc]" />
+              <p className="mono-font text-xs font-semibold uppercase tracking-[0.2em] text-[#bae6fd]">
+                07 / Why work with me
+              </p>
+            </div>
+          </div>
+
+          <h2 className="display-font text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+            Good design gets attention.{" "}
+            <span className="text-[#bae6fd]">
+              Solid engineering makes it last.
+            </span>
+          </h2>
         </div>
 
-        <p className="display-font mt-8 hidden text-[7rem] leading-none tracking-[-0.08em] text-white/15 lg:block">
-          06
-        </p>
+        {/* Benefits Grid with Glass Top-Bordered Cards */}
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {benefits.map((item) => (
+            <article
+              key={item.number}
+              className="group rounded-2xl border border-white/15 border-t-4 border-t-[#7dd3fc] bg-white/[0.08] p-6 shadow-[0_16px_38px_-14px_rgba(4,18,38,0.5)] backdrop-blur-md transition-all duration-200 hover:-translate-y-1 hover:bg-white/[0.13] sm:p-7"
+            >
+              <div className="flex items-center justify-between">
+                <span className="mono-font text-xs font-bold text-[#bae6fd]">
+                  /{item.number}
+                </span>
+
+                <span className="grid h-8 w-8 place-items-center rounded-full border border-white/25 text-[#bae6fd] transition-colors group-hover:border-white group-hover:bg-white group-hover:text-[#005a9c]">
+                  <Check size={15} strokeWidth={2.25} />
+                </span>
+              </div>
+
+              <h3 className="mt-5 text-lg font-bold tracking-tight text-white">
+                {item.title}
+              </h3>
+
+              <p className="mt-2.5 text-sm leading-6 text-sky-100/80">
+                {item.text}
+              </p>
+            </article>
+          ))}
+        </div>
       </div>
-
-      <div>
-        <h2 className="display-font capitalize   max-w-4xl text-4xl leading-[1.05] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
-          Good design gets attention.
-          <span className="mt-1 block font-serif font-medium italic text-[#f0d1bd]">
-            Great development makes it work.
-          </span>
-        </h2>
-
-      </div>
-    </div>
-
-    {/* Benefits */}
-    <div className="mt-8 border-t border-white/25 ">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-        {[
-          {
-            number: "01",
-            title: "Responsive-first",
-            text: "Interfaces that adapt beautifully to mobile, tablet, laptop, and desktop screens.",
-          },
-          {
-            number: "02",
-            title: "Clean development",
-            text: "Reusable components and organized code designed for easier maintenance and growth.",
-          },
-          {
-            number: "03",
-            title: "Business-focused",
-            text: "Practical UI decisions that support user needs, product goals, and business outcomes.",
-          },
-          {
-            number: "04",
-            title: "Seamless API integration",
-            text: "Frontend and backend functionality connected to deliver reliable, dynamic applications.",
-          },
-          {
-            number: "05",
-            title: "CMS & e-commerce",
-            text: "Experience customizing WordPress, Magento, Hyvä themes, and Shopify websites.",
-          },
-          {
-            number: "06",
-            title: "Performance-minded",
-            text: "Efficient implementations focused on speed, usability, and a smooth user experience.",
-          },
-        ].map((item) => (
-          <article
-            key={item.number}
-            className="group border-b border-white/20 p-5 transition-colors duration-300 hover:bg-white/[0.07] sm:p-7 lg:p-8"
-          >
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-xs tracking-[0.16em] text-[#f0d1bd]">
-                / {item.number}
-              </span>
-
-              <span className="grid h-10 w-10 place-items-center rounded-full border border-white/30 transition-all duration-300 group-hover:border-white group-hover:bg-white group-hover:text-[#b65c3a]">
-                <Check size={17} strokeWidth={2} />
-              </span>
-            </div>
-
-            <h3 className="mt-7 text-lg font-semibold tracking-[-0.02em] sm:text-xl">
-              {item.title}
-            </h3>
-
-            <p className="mt-3 max-w-sm text-sm leading-7 text-white/70 transition-colors duration-300 group-hover:text-white/90">
-              {item.text}
-            </p>
-
-            <div className="mt-6 h-px w-8 bg-[#f0d1bd]/70 transition-all duration-300 group-hover:w-16 group-hover:bg-white" />
-          </article>
-        ))}
-      </div>
-    </div>
-
-  </div>
-</section>
+    </section>
   );
 }

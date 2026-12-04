@@ -1,145 +1,104 @@
-
-const skills = [
-  "HTML5", "CSS3", "JavaScript", "TypeScript", "React.js", "Next.js",
-  "Tailwind CSS", "Bootstrap", "PHP", "CodeIgniter 4", "MySQL",
-  "WordPress", "Shopify", "Magento 2", "Hyvä", "REST APIs", "Git & GitHub",
+const categories = [
+  {
+    number: "01",
+    title: "Frontend Development",
+    technologies: [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "React.js",
+      "Next.js",
+      "Tailwind CSS",
+      "Bootstrap 5",
+    ],
+  },
+  {
+    number: "02",
+    title: "Backend Development",
+    technologies: ["PHP", "Laravel", "CodeIgniter 4", "REST APIs"],
+  },
+  {
+    number: "03",
+    title: "CMS & E-Commerce",
+    technologies: ["WordPress", "WooCommerce", "Magento 2", "Hyvä Theme", "Shopify"],
+  },
+  {
+    number: "04",
+    title: "Database Management",
+    technologies: ["MySQL", "Query Optimization", "Schema Design"],
+  },
+  {
+    number: "05",
+    title: "Developer Tooling",
+    technologies: ["Git", "GitHub", "Postman", "Chrome DevTools"],
+  },
+  {
+    number: "06",
+    title: "Hosting & Deployment",
+    technologies: ["Vercel", "Hostinger", "MilesWeb", "Linux / cPanel"],
+  },
 ];
+
 export default function TechStack() {
   return (
-<section
-  id="skills"
-  className="relative overflow-hidden border-y border-[#e6ddd2] bg-[#fffaf5] py-12"
->
-  {/* Decorative background */}
-  <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#b65c3a]/[0.05] blur-3xl" />
+    <section
+      id="skills"
+      className="border-y border-[#dce5f0] bg-white py-16 sm:py-20"
+    >
+      <div className="container-page">
+        {/* Section Header */}
+        <div className="mb-12 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <div>
+            <div className="mb-4 flex items-center gap-3">
+              <span className="h-[2px] w-8 rounded-full bg-[#005a9c]" />
+              <span className="mono-font text-xs font-semibold uppercase tracking-[0.2em] text-[#005a9c]">
+                04 / Technology Stack
+              </span>
+            </div>
 
-  <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+            <h2 className="display-font text-3xl font-bold leading-tight text-[#071426] sm:text-4xl lg:text-5xl">
+              Technologies I <span className="text-[#005a9c]">work with.</span>
+            </h2>
+          </div>
 
-    {/* Section Header */}
-    <div className="mb-10">
-      <div>
-        <div className="mb-5 flex items-center gap-3">
-          <span className="h-px w-10 bg-[#b65c3a]/60 sm:w-14" />
-          <span className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#b65c3a] sm:text-xs">
-            05 / Technology Stack
-          </span>
+          <p className="max-w-md text-sm leading-6 text-[#43556b] sm:text-base">
+            Production-tested tools across frontend frameworks, server-side PHP
+            ecosystems, relational databases, and commerce platforms.
+          </p>
         </div>
 
-        <h2 className="display-font text-3xl leading-tight tracking-[-0.045em] text-[#171717] sm:text-5xl lg:text-6xl">
-          Technologies I
-          <span className="ml-2 font-serif font-medium italic text-[#b65c3a]">
-            work with.
-          </span>
-        </h2>
-      </div>
-    </div>
-
-    {/* Technology Categories */}
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {[
-        {
-          number: "01",
-          title: "Frontend Development",
-          technologies: [
-            "HTML",
-            "CSS",
-            "JavaScript",
-            "React.js",
-            "Next.js",
-            "Tailwind CSS",
-            "Bootstrap 5",
-          ],
-        },
-        {
-          number: "02",
-          title: "Backend Development",
-          technologies: [
-            "PHP",
-            "Laravel",
-            "CodeIgniter 4",
-          ],
-        },
-        {
-          number: "03",
-          title: "CMS & E-Commerce",
-          technologies: [
-            "WordPress",
-            "Magento 2",
-            "Hyvä Theme",
-          ],
-        },
-        {
-          number: "04",
-          title: "Database Management",
-          technologies: [
-            "MySQL",
-          ],
-        },
-        {
-          number: "05",
-          title: "Development Tools",
-          technologies: [
-            "Git",
-            "GitHub",
-            "Postman",
-          ],
-        },
-        {
-          number: "06",
-          title: "Hosting & Deployment",
-          technologies: [
-            "Hostinger",
-            "MilesWeb",
-          ],
-        },
-      ].map((item) => (
-        <article
-          key={item.number}
-          className="group relative flex min-h-[220px] flex-col overflow-hidden rounded-2xl border border-[#ded5ca] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#b65c3a]/40 hover:shadow-[0_16px_40px_rgba(40,30,20,0.07)] sm:p-7"
-        >
-          {/* Top accent */}
-          <div className="absolute left-0 top-0 h-1 w-0 bg-[#b65c3a] transition-all duration-500 group-hover:w-full" />
-
-          {/* Card number */}
-          <div className="flex items-center justify-between">
-            <span className="font-serif text-2xl italic text-[#b65c3a]/70">
-              {item.number}
-            </span>
-
-            <span
-              aria-hidden="true"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#e4dbd1] text-sm text-[#8b8176] transition-all duration-300 group-hover:rotate-45 group-hover:border-[#b65c3a] group-hover:bg-[#b65c3a] group-hover:text-white"
+        {/* Technology Categories */}
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {categories.map((item) => (
+            <article
+              key={item.number}
+              className="pro-card group flex flex-col rounded-2xl p-6"
             >
-              ↗
-            </span>
-          </div>
+              <div className="flex items-center justify-between">
+                <span className="mono-font rounded-lg bg-[#edf4fa] px-2.5 py-1 text-xs font-bold text-[#005a9c]">
+                  {item.number}
+                </span>
+                <span className="h-2 w-2 rounded-full bg-[#c8ddf0] transition-colors group-hover:bg-[#005a9c]" />
+              </div>
 
-          {/* Category title */}
-          <h3 className="mt-5 text-lg font-semibold tracking-tight text-[#171717] sm:text-xl">
-            {item.title}
-          </h3>
+              <h3 className="mt-4 text-lg font-bold tracking-tight text-[#071426]">
+                {item.title}
+              </h3>
 
-          {/* Technology tags */}
-          <div className="mt-4 flex flex-wrap gap-2">
-            {item.technologies.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-lg border border-[#e5ddd3] bg-[#faf7f2] px-3 py-2 text-sm font-medium text-[#625a52] transition-colors duration-300 group-hover:border-[#d9c4b4]"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-
-          {/* Bottom accent */}
-          <div className="mt-auto pt-5">
-            <div className="h-px w-full bg-[#eee7de]" />
-          </div>
-        </article>
-      ))}
-    </div>
-
-  </div>
-</section>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {item.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-lg border border-[#d6e4f2] bg-[#f3f6fa] px-3 py-1.5 text-xs font-semibold text-[#33465c] transition-colors group-hover:border-[#b7cfe6] group-hover:text-[#004478]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

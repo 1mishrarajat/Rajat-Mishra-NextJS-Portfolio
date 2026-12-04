@@ -1,14 +1,9 @@
-"use client"
-import {
-  ArrowUpRight,
-  Github,
-  Mail,
-  MapPin,
-  Linkedin,
-  Send,
-} from "lucide-react";
+"use client";
 
 import { useState } from "react";
+import { ArrowUpRight, Github, Linkedin, Mail, MapPin, Send } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { CONTACT_EMAIL, buildWhatsAppUrl } from "@/lib/contact";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -18,6 +13,8 @@ export default function Contact() {
     message: "",
   });
 
+  const [isSending, setIsSending] = useState(false);
+  const [status, setStatus] = useState("");
   const [error, setError] = useState("");
 
   const handleChange = (e) => {
@@ -27,186 +24,212 @@ export default function Contact() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setStatus("");
 
     const { name, email, subject, message } = formData;
-
     if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
-      setError("Please fill in all fields.");
+      setError("Please fill in all required fields.");
       return;
     }
 
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailPattern.test(email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setError("Please enter a valid email address.");
       return;
     }
 
-    const mailtoLink =
-      `mailto:rajatmishra74150@gmail.com` +
-      `?subject=${encodeURIComponent(subject)}` +
-      `&body=${encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
-      )}`;
+    setIsSending(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
 
-    window.location.href = mailtoLink;
+      if (!res.ok) throw new Error("API unavailable");
+      setStatus("success");
+      setFormData({ name: "", email: "", subject: "", message: "" });
+    } catch {
+      const mailtoLink =
+        `mailto:${CONTACT_EMAIL}` +
+        `?subject=${encodeURIComponent(subject)}` +
+        `&body=${encodeURIComponent(
+          `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+        )}`;
+      window.location.href = mailtoLink;
+    } finally {
+      setIsSending(false);
+    }
   };
+
+  const inputClass =
+    "w-full rounded-xl border border-[#1d3a5f] bg-[#071426]/80 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20";
 
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-[#171717] py-12 text-white"
+      className="relative overflow-hidden bg-[#071426] py-16 text-white sm:py-20"
     >
-      {/* Background decoration */}
-      <div className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-[#b65c3a]/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-32 -left-32 h-80 w-80 rounded-full bg-[#b65c3a]/[0.07] blur-3xl" />
+      <div
+        aria-hidden="true"
+        className="grid-paper-dark pointer-events-none absolute inset-0 opacity-40"
+      />
 
       <div className="container-page relative">
-        {/* Section heading */}
-        <div className="mb-12 text-center sm:mb-16">
-          <div className="mb-5 flex items-center justify-center gap-4">
-            <span className="h-px w-10 bg-[#b65c3a]" />
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#d98b6d]">
-              07 / Let&apos;s connect
+        {/* Heading */}
+        <div className="mb-12 text-center">
+          <div className="mb-4 flex items-center justify-center gap-3">
+            <span className="h-[2px] w-8 rounded-full bg-[#38bdf8]" />
+            <p className="mono-font text-xs font-semibold uppercase tracking-[0.2em] text-[#7dd3fc]">
+              08 / Let&apos;s connect
             </p>
-            <span className="h-px w-10 bg-[#b65c3a]" />
+            <span className="h-[2px] w-8 rounded-full bg-[#38bdf8]" />
           </div>
 
-          <h2 className="display-font text-5xl leading-[1.05] tracking-[-0.05em] sm:text-6xl lg:text-7xl">
-            Have an idea?
-            <span className="mt-2 block font-serif font-medium italic text-[#d98b6d]">
-              Let&apos;s build it.
-            </span>
+          <h2 className="display-font text-3xl font-bold leading-tight sm:text-5xl">
+            Have a project in mind?{" "}
+            <span className="text-[#38bdf8]">Let&apos;s build it.</span>
           </h2>
         </div>
 
-        {/* Contact form and details */}
-        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
-          {/* Contact information */}
-          <div className="flex flex-col rounded-3xl border border-white/10 bg-white/[0.035] p-6 sm:p-8 lg:p-9">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#d98b6d]">
+        {/* Content Grid */}
+        <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
+          {/* Contact Details */}
+          <div className="pro-card-dark-static flex flex-col rounded-2xl p-6 sm:p-8">
+            <p className="mono-font text-xs font-semibold uppercase tracking-[0.16em] text-[#7dd3fc]">
               Contact information
             </p>
 
-            <h3 className="display-font mt-4 text-3xl leading-tight tracking-[-0.035em] sm:text-4xl">
+            <h3 className="mt-3 text-2xl font-bold tracking-tight text-white">
               Let&apos;s start a conversation.
             </h3>
 
-            <p className="mt-4 capitalize text-sm leading-7 text-white/50">
-              Whether it&apos;s a job opportunity, freelance project, or
-              collaboration, I&apos;d be happy to hear from you.
+            <p className="mt-3 text-sm leading-7 text-slate-300/80">
+              Whether it&apos;s a full-time engineering role, freelance project,
+              or technical collaboration, feel free to reach out.
             </p>
 
-            {/* Email */}
-            <a
-              href="mailto:rajatmishra74150@gmail.com"
-              className="group mt-8 flex items-start gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4 transition-colors hover:border-[#b65c3a]/40 hover:bg-white/[0.05]"
-            >
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#b65c3a]/15 text-[#d98b6d]">
-                <Mail size={19} />
-              </span>
-
-              <span className="min-w-0 flex-1">
-                <span className="block text-xs text-white/40">Email me</span>
-                <span className="mt-1 block break-all text-sm font-medium text-white/85">
-                  rajatmishra74150@gmail.com
+            <div className="mt-7 space-y-3">
+              <a
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 rounded-xl border border-emerald-400/35 bg-emerald-500/10 p-4 transition-colors hover:border-emerald-400/70 hover:bg-emerald-500/15"
+              >
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-emerald-500/20 text-emerald-300 transition-colors group-hover:bg-emerald-500 group-hover:text-white">
+                  <WhatsAppIcon size={18} />
                 </span>
-              </span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-center gap-2 text-xs text-emerald-300">
+                    <span>WhatsApp</span>
+                    <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-200">
+                      Fastest Reply
+                    </span>
+                  </span>
+                  <span className="mt-0.5 block truncate text-sm font-medium text-white">
+                    Chat directly or request a 15-min call
+                  </span>
+                </span>
+                <ArrowUpRight
+                  size={16}
+                  className="shrink-0 text-emerald-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </a>
 
-              <ArrowUpRight
-                size={16}
-                className="mt-1 shrink-0 text-white/35 transition-colors group-hover:text-[#d98b6d]"
-              />
-            </a>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="group flex items-center gap-4 rounded-xl border border-[#1d3a5f] bg-[#071426]/75 p-4 transition-colors hover:border-[#38bdf8]/50"
+              >
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#005a9c]/35 text-[#7dd3fc]">
+                  <Mail size={18} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs text-slate-400">Email</span>
+                  <span className="mt-0.5 block truncate text-sm font-medium text-white">
+                    {CONTACT_EMAIL}
+                  </span>
+                </span>
+                <ArrowUpRight
+                  size={16}
+                  className="shrink-0 text-slate-400 transition-colors group-hover:text-[#38bdf8]"
+                />
+              </a>
 
-            {/* Location */}
-            <div className="mt-3 flex items-start gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#b65c3a]/15 text-[#d98b6d]">
-                <MapPin size={19} />
-              </span>
-
-              <div>
-                <p className="text-xs text-white/40">Location</p>
-                <p className="mt-1 text-sm font-medium text-white/85">
-                  Lucknow, Uttar Pradesh, India
-                </p>
+              <div className="flex items-center gap-4 rounded-xl border border-[#1d3a5f] bg-[#071426]/75 p-4">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#005a9c]/35 text-[#7dd3fc]">
+                  <MapPin size={18} />
+                </span>
+                <div>
+                  <p className="text-xs text-slate-400">Location</p>
+                  <p className="mt-0.5 text-sm font-medium text-white">
+                    Lucknow, Uttar Pradesh, India
+                  </p>
+                </div>
               </div>
 
-              
+              <a
+                href="https://www.linkedin.com/in/rajat-mishra-6a0822255/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 rounded-xl border border-[#1d3a5f] bg-[#071426]/75 p-4 transition-colors hover:border-[#38bdf8]/50"
+              >
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#005a9c]/35 text-[#7dd3fc]">
+                  <Linkedin size={18} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs text-slate-400">LinkedIn</p>
+                  <p className="mt-0.5 text-sm font-medium text-white">
+                    Connect with me
+                  </p>
+                </div>
+                <ArrowUpRight
+                  size={16}
+                  className="shrink-0 text-slate-400 transition-colors group-hover:text-[#38bdf8]"
+                />
+              </a>
+
+              <a
+                href="https://github.com/1mishrarajat"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 rounded-xl border border-[#1d3a5f] bg-[#071426]/75 p-4 transition-colors hover:border-[#38bdf8]/50"
+              >
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#005a9c]/35 text-[#7dd3fc]">
+                  <Github size={18} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs text-slate-400">GitHub</p>
+                  <p className="mt-0.5 text-sm font-medium text-white">
+                    Explore my code
+                  </p>
+                </div>
+                <ArrowUpRight
+                  size={16}
+                  className="shrink-0 text-slate-400 transition-colors group-hover:text-[#38bdf8]"
+                />
+              </a>
             </div>
-
-
-
-{/* LinkedIn */}
-<a
-  href="https://www.linkedin.com/in/rajat-mishra-6a0822255/"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="group mt-3 flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4 transition-all duration-300 hover:border-[#b65c3a]/40 hover:bg-white/[0.05]"
->
-  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#b65c3a]/15 text-[#d98b6d] transition-colors group-hover:bg-[#b65c3a]/25">
-    <Linkedin size={19} />
-  </span>
-
-  <div className="min-w-0 flex-1">
-    <p className="text-xs text-white/40">LinkedIn</p>
-    <p className="mt-1 text-sm font-medium text-white/85">
-      Connect with me
-    </p>
-  </div>
-
-  <ArrowUpRight
-    size={17}
-    className="shrink-0 text-white/40 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#d98b6d]"
-  />
-</a>
-
-{/* GitHub */}
-<a
-  href="https://github.com/1mishrarajat"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="group mt-3 flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4 transition-all duration-300 hover:border-[#b65c3a]/40 hover:bg-white/[0.05]"
->
-  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#b65c3a]/15 text-[#d98b6d] transition-colors group-hover:bg-[#b65c3a]/25">
-    <Github size={19} />
-  </span>
-
-  <div className="min-w-0 flex-1">
-    <p className="text-xs text-white/40">GitHub</p>
-    <p className="mt-1 text-sm font-medium text-white/85">
-      Explore my projects
-    </p>
-  </div>
-
-  <ArrowUpRight
-    size={17}
-    className="shrink-0 text-white/40 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#d98b6d]"
-  />
-</a>
           </div>
 
-          {/* Contact form */}
-          <div className="rounded-3xl border border-white/10 bg-[#202020] p-6 sm:p-8 lg:p-9">
-            <div className="mb-7">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#d98b6d]">
+          {/* Contact Form */}
+          <div className="pro-card-dark-static rounded-2xl p-6 sm:p-8">
+            <div className="mb-6">
+              <p className="mono-font text-xs font-semibold uppercase tracking-[0.16em] text-[#7dd3fc]">
                 Send a message
               </p>
-              <h3 className="display-font mt-3 text-2xl tracking-[-0.03em] sm:text-3xl">
+              <h3 className="mt-2 text-2xl font-bold tracking-tight text-white">
                 Tell me about your project.
               </h3>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
-              {/* Name and email */}
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-2 block text-xs font-medium text-white/65"
+                    className="mb-2 block text-xs font-medium text-slate-300"
                   >
                     Your name *
                   </label>
@@ -219,14 +242,14 @@ export default function Contact() {
                     onChange={handleChange}
                     placeholder="Enter your name"
                     required
-                    className="w-full rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#b65c3a] focus:ring-2 focus:ring-[#b65c3a]/15"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-2 block text-xs font-medium text-white/65"
+                    className="mb-2 block text-xs font-medium text-slate-300"
                   >
                     Email address *
                   </label>
@@ -239,16 +262,15 @@ export default function Contact() {
                     onChange={handleChange}
                     placeholder="you@example.com"
                     required
-                    className="w-full rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#b65c3a] focus:ring-2 focus:ring-[#b65c3a]/15"
+                    className={inputClass}
                   />
                 </div>
               </div>
 
-              {/* Subject */}
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="mb-2 block text-xs font-medium text-white/65"
+                  className="mb-2 block text-xs font-medium text-slate-300"
                 >
                   Subject *
                 </label>
@@ -260,15 +282,14 @@ export default function Contact() {
                   onChange={handleChange}
                   placeholder="Job opportunity or project inquiry"
                   required
-                  className="w-full rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#b65c3a] focus:ring-2 focus:ring-[#b65c3a]/15"
+                  className={inputClass}
                 />
               </div>
 
-              {/* Message */}
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="mb-2 block text-xs font-medium text-white/65"
+                  className="mb-2 block text-xs font-medium text-slate-300"
                 >
                   Your message *
                 </label>
@@ -277,32 +298,53 @@ export default function Contact() {
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Tell me a little about your project or opportunity..."
+                  placeholder="Share your goals, timeline, and project requirements..."
                   rows={5}
                   required
-                  className="w-full resize-y rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3.5 text-sm leading-6 text-white outline-none transition placeholder:text-white/25 focus:border-[#b65c3a] focus:ring-2 focus:ring-[#b65c3a]/15"
+                  className={`${inputClass} resize-y leading-6`}
                 />
               </div>
 
-              {/* Validation error */}
               {error && (
-                <p role="alert" className="text-sm text-red-300">
+                <p role="alert" className="text-sm text-red-400">
                   {error}
                 </p>
               )}
 
-              {/* Submit */}
-              <button
-                type="submit"
-                className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#b65c3a] px-6 py-4 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#c96d49] hover:shadow-[0_12px_35px_rgba(182,92,58,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d98b6d] focus-visible:ring-offset-2 focus-visible:ring-offset-[#202020] sm:w-auto"
-              >
-                <Send size={16} />
-                Send message
-                <ArrowUpRight
-                  size={16}
-                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </button>
+              {status === "success" && (
+                <p role="status" className="text-sm font-medium text-emerald-400">
+                  Your message has been sent successfully!
+                </p>
+              )}
+
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="submit"
+                  disabled={isSending}
+                  className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#0284c7] to-[#005a9c] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_28px_-6px_rgba(2,132,199,0.5)] transition-all hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-6px_rgba(56,189,248,0.45)] disabled:opacity-60 sm:w-auto"
+                >
+                  <Send size={15} />
+                  {isSending ? "Sending..." : "Send message"}
+                  <ArrowUpRight
+                    size={15}
+                    className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </button>
+
+                <a
+                  href={buildWhatsAppUrl(
+                    formData.message.trim()
+                      ? `Hi Rajat, ${formData.subject.trim() ? `[${formData.subject.trim()}] ` : ""}${formData.message.trim()}`
+                      : undefined
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-6 py-3.5 text-sm font-semibold text-emerald-200 transition-all hover:-translate-y-0.5 hover:border-emerald-400 hover:bg-emerald-500 hover:text-white sm:w-auto"
+                >
+                  <WhatsAppIcon size={16} />
+                  Chat on WhatsApp
+                </a>
+              </div>
             </form>
           </div>
         </div>

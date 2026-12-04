@@ -1,35 +1,51 @@
-
-import Image from "next/image";
 import { Fragment } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import { buildAlternates, buildUrl, getPhp85ArticleSchema } from "@/lib/seo";
 import {
   AlertTriangle,
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  Bug,
   Check,
   CheckCircle2,
-  Code2,
+  ChevronRight,
   Database,
   Globe,
   Layers3,
-  LockKeyhole,
   Monitor,
   Server,
   ShieldCheck,
   Terminal,
   Workflow,
   Zap,
-  Bug,
-  ChevronRight,
 } from "lucide-react";
+
+export const metadata = {
+  title: {
+    absolute: "PHP 8.5 Security Updates & Features | Rajat Mishra",
+  },
+  description:
+    "Patch critical PHP vulnerabilities, verify web-server runtimes, and learn PHP 8.5 features with practical examples.",
+  alternates: buildAlternates("/blog/php-85"),
+  openGraph: {
+    title: "PHP 8.5 Security Updates & Features | Rajat Mishra",
+    description:
+      "Patch critical PHP vulnerabilities, verify web-server runtimes, and learn PHP 8.5 features with practical examples.",
+    url: buildUrl("/blog/php-85"),
+    siteName: "Rajat Mishra Portfolio",
+    locale: "en_IN",
+    type: "article",
+  },
+};
 
 const sections = [
   ["What is PHP?", "what-is-php"],
   ["Security alert", "security-alert"],
-  ["Understanding the risk", "understanding-risk"],
+  ["Patched versions", "understanding-risk"],
   ["How to fix it", "how-to-fix"],
   ["PHP 8.5 features", "php-features"],
   ["Upgrade checklist", "upgrade-checklist"],
@@ -126,22 +142,22 @@ echo $total; // 1000`,
 
 function SectionTitle({ number, eyebrow, title, description }) {
   return (
-    <div >
+    <div className="mb-6">
       <div className="mb-3 flex items-center gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F2DDD5] text-sm font-bold text-[#8B443F]">
+        <span className="mono-font flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#edf4fa] text-xs font-bold text-[#005a9c]">
           {number}
         </span>
-        <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#A6504A]">
+        <span className="mono-font text-[11px] font-semibold uppercase tracking-[0.18em] text-[#005a9c]">
           {eyebrow}
         </span>
       </div>
 
-      <h2 className="display-font text-3xl leading-tight tracking-tight text-[#211D1A] sm:text-4xl">
+      <h2 className="display-font text-2xl font-bold leading-tight text-[#071426] sm:text-3xl">
         {title}
       </h2>
 
       {description && (
-        <p className="mt-3  text-[15px] leading-7 text-[#71665D]">
+        <p className="mt-2.5 text-sm leading-7 text-[#43556b] sm:text-base">
           {description}
         </p>
       )}
@@ -151,19 +167,19 @@ function SectionTitle({ number, eyebrow, title, description }) {
 
 function Code({ children, label = "PHP example" }) {
   return (
-    <div className="my-5 min-w-0 overflow-hidden rounded-2xl border border-[#303743] bg-[#171B22] shadow-[0_14px_35px_rgba(23,27,34,0.12)]">
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+    <div className="pro-card-dark-static my-5 min-w-0 overflow-hidden rounded-2xl">
+      <div className="flex items-center justify-between border-b border-[#193354] px-4 py-2.5">
         <div className="flex gap-1.5" aria-hidden="true">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#F18B82]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#E9C46A]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#83C995]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#38bdf8]/40" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#38bdf8]/25" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#38bdf8]/15" />
         </div>
-        <span className="text-[11px] font-medium text-slate-400">
+        <span className="mono-font text-[11px] font-medium text-slate-400">
           {label}
         </span>
       </div>
 
-      <pre className="max-w-full overflow-x-auto p-4 font-mono text-[12px] leading-7 text-[#E8EDF5] sm:p-5 sm:text-sm">
+      <pre className="mono-font max-w-full overflow-x-auto p-4 text-[12px] leading-7 text-slate-100 sm:p-5 sm:text-sm">
         <code>{children}</code>
       </pre>
     </div>
@@ -172,9 +188,9 @@ function Code({ children, label = "PHP example" }) {
 
 function Callout({ title, children, type = "info" }) {
   const styles = {
-    info: "border-[#E8D2C4] bg-[#FFF0E7] text-[#713D35]",
-    warning: "border-red-200 bg-red-50 text-red-900",
-    success: "border-emerald-200 bg-emerald-50 text-emerald-900",
+    info: "border-[#c8ddf0] border-t-4 border-t-[#005a9c] bg-[#edf4fa] text-[#071426]",
+    warning: "border-red-200 border-t-4 border-t-red-600 bg-red-50 text-red-950",
+    success: "border-emerald-200 border-t-4 border-t-emerald-600 bg-emerald-50 text-emerald-950",
   };
 
   const Icon =
@@ -185,14 +201,12 @@ function Callout({ title, children, type = "info" }) {
         : BookOpen;
 
   return (
-    <div className={`my-6 rounded-2xl border p-5 sm:p-6 ${styles[type]}`}>
+    <div className={`my-6 rounded-2xl border p-5 shadow-xs sm:p-6 ${styles[type]}`}>
       <div className="flex items-start gap-3">
         <Icon className="mt-0.5 h-5 w-5 shrink-0" />
-        <div>
+        <div className="min-w-0 flex-1">
           <h3 className="font-bold">{title}</h3>
-          <div className="mt-2 text-sm leading-7 opacity-90">
-            {children}
-          </div>
+          <div className="mt-2 text-sm leading-7 opacity-90">{children}</div>
         </div>
       </div>
     </div>
@@ -203,21 +217,15 @@ function Step({ number, title, children }) {
   return (
     <div className="relative flex gap-4 pb-8 last:pb-0">
       <div className="flex shrink-0 flex-col items-center">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7A3F48] text-sm font-bold text-white">
+        <span className="mono-font flex h-9 w-9 items-center justify-center rounded-xl bg-[#005a9c] text-xs font-bold text-white shadow-xs">
           {number}
         </span>
-        {number !== "06" && (
-          <span className="mt-2 w-px flex-1 bg-[#E8DCD2]" />
-        )}
+        {number !== "06" && <span className="mt-2 w-px flex-1 bg-[#dce5f0]" />}
       </div>
 
       <div className="min-w-0 flex-1 pb-2">
-        <h3 className="text-base font-bold text-[#211D1A]">
-          {title}
-        </h3>
-        <div className="mt-2 text-sm leading-7 text-[#71665D]">
-          {children}
-        </div>
+        <h3 className="text-base font-bold text-[#071426]">{title}</h3>
+        <div className="mt-2 text-sm leading-7 text-[#43556b]">{children}</div>
       </div>
     </div>
   );
@@ -229,53 +237,60 @@ function SecurityFlowDiagram() {
       number: "01",
       title: "Public request",
       text: "An attacker sends a crafted HTTP request. Signing in may not be required.",
-      tone: "border-[#E8DCD2] bg-white",
-      badge: "bg-[#F8EEE6] text-[#7A3F48]",
+      tone: "border-[#dce5f0] border-t-4 border-t-[#005a9c] bg-white",
+      badge: "bg-[#edf4fa] text-[#005a9c]",
     },
     {
       number: "02",
       title: "PHP runtime",
       text: "An affected, unpatched runtime processes the request in a vulnerable way.",
-      tone: "border-red-200 bg-red-50",
+      tone: "border-red-200 border-t-4 border-t-red-600 bg-red-50",
       badge: "bg-red-100 text-red-800",
     },
     {
       number: "03",
       title: "Possible compromise",
       text: "Successful exploitation could let an attacker run code on the server.",
-      tone: "border-red-200 bg-red-50",
+      tone: "border-red-200 border-t-4 border-t-red-600 bg-red-50",
       badge: "bg-red-100 text-red-800",
     },
   ];
 
   return (
-    <figure className="my-8 overflow-hidden rounded-[26px] border border-[#E8DCD2] bg-[#FCF5EF] p-5 sm:p-7">
+    <figure className="pro-card-static my-8 overflow-hidden rounded-2xl p-5 sm:p-7">
       <figcaption className="mb-5">
-        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#A6504A]">
-          Visual explanation
+        <p className="mono-font text-[10px] font-bold uppercase tracking-[0.18em] text-[#005a9c]">
+          Risk model
         </p>
-        <h3 className="mt-2 text-xl font-bold text-[#211D1A] sm:text-2xl">
+        <h3 className="mt-1.5 text-xl font-bold text-[#071426] sm:text-2xl">
           How a vulnerable PHP runtime can be exploited
         </h3>
-        <p className="mt-2 text-sm leading-6 text-[#71665D]">
-          This is a simplified risk model, not an exploit demonstration. The
-          actual conditions and impact depend on the server configuration.
+        <p className="mt-1.5 text-sm leading-6 text-[#43556b]">
+          Simplified risk model. Actual conditions and exposure depend on
+          server setup and SAPI configuration.
         </p>
       </figcaption>
 
       <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-stretch">
         {stages.map((stage, index) => (
           <Fragment key={stage.number}>
-            <div className={`rounded-2xl border p-4 ${stage.tone}`}>
-              <span className={`inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-extrabold ${stage.badge}`}>
+            <div className={`rounded-xl border p-4 shadow-xs ${stage.tone}`}>
+              <span
+                className={`mono-font inline-flex h-7 w-7 items-center justify-center rounded-lg text-xs font-bold ${stage.badge}`}
+              >
                 {stage.number}
               </span>
-              <h4 className="mt-3 font-bold text-[#211D1A]">{stage.title}</h4>
-              <p className="mt-2 text-sm leading-6 text-[#71665D]">{stage.text}</p>
+              <h4 className="mt-3 font-bold text-[#071426]">{stage.title}</h4>
+              <p className="mt-1.5 text-sm leading-6 text-[#43556b]">
+                {stage.text}
+              </p>
             </div>
             {index < stages.length - 1 && (
-              <div className="flex items-center justify-center py-1 text-[#A6504A]" aria-hidden="true">
-                <ArrowRight className="rotate-90 md:rotate-0" size={22} />
+              <div
+                className="flex items-center justify-center py-1 text-[#005a9c]"
+                aria-hidden="true"
+              >
+                <ArrowRight className="rotate-90 md:rotate-0" size={20} />
               </div>
             )}
           </Fragment>
@@ -288,9 +303,8 @@ function SecurityFlowDiagram() {
           <p className="text-sm font-bold">The practical response</p>
           <p className="mt-1 text-sm leading-6">
             Upgrade the PHP runtime to the fixed release for your supported
-            branch, then verify the version used by actual web requests.
-            Application-level validation alone is not a substitute for this
-            runtime security update.
+            branch, then verify the version serving actual web requests.
+            Application-level validation alone cannot replace a runtime patch.
           </p>
         </div>
       </div>
@@ -301,194 +315,189 @@ function SecurityFlowDiagram() {
 export default function Php85ArticlePage() {
   return (
     <>
+      <JsonLd data={getPhp85ArticleSchema()} />
       <Navbar />
 
-      <main className="min-h-screen bg-[#FFF9F4] pt-[76px] text-[#211D1A]">
+      <main className="min-h-screen bg-[#f3f6fa] pt-[76px] text-[#071426]">
         <article>
           {/* HERO SECTION */}
-          <header className="relative isolate overflow-hidden border-b border-[#EAD7C7] bg-[#F8EEE6]">
-                  <div className="container-page grid items-center gap-10 py-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 ">
+          <header className="hero-glow relative isolate overflow-hidden border-b border-[#dce5f0] bg-white py-12 sm:py-16">
+            <div
+              aria-hidden="true"
+              className="grid-paper pointer-events-none absolute inset-0 -z-10 opacity-70 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_80%)]"
+            />
+
+            <div className="container-page grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
               <div className="min-w-0">
-                <div className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-bold text-red-800">
-                  <AlertTriangle size={15} />
+                <div className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3.5 py-1.5 text-xs font-semibold text-red-800">
+                  <AlertTriangle size={14} />
                   Critical PHP security advisory
                 </div>
 
-                <h1 className="display-font mt-6 max-w-3xl text-[clamp(2.6rem,5.4vw,4.7rem)] leading-[1.02] tracking-[-0.05em]">
-                  Critical PHP
-                  <span className="mt-2 block font-serif font-normal italic text-[#A6504A]">
-                    Security Alert
+                <h1 className="display-font mt-5 max-w-3xl text-4xl font-bold leading-[1.06] text-[#071426] sm:text-5xl lg:text-6xl">
+                  Critical PHP{" "}
+                  <span className="block bg-gradient-to-r from-[#005a9c] to-[#0284c7] bg-clip-text text-transparent">
+                    Security Alert &amp; PHP 8.5 Guide
                   </span>
                 </h1>
 
-                <p className="mt-6 max-w-2xl text-base leading-8 text-[#71665D] sm:text-lg">
-                  Understand critical PHP security vulnerabilities, learn why
-                  vulnerable PHP runtimes put websites at risk, and discover
-                  how to check your version, apply security updates, and test
-                  your application.
+                <p className="mt-5 max-w-2xl text-base leading-8 text-[#43556b] sm:text-lg">
+                  Understand critical PHP runtime security advisories, learn how
+                  to verify and patch the runtime serving live web traffic, and
+                  explore key PHP 8.5 language improvements.
                 </p>
 
                 <div className="mt-7 flex flex-wrap gap-3">
                   <a
                     href="#security-alert"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#7A3F48] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#603039]"
+                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#005a9c] to-[#004478] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-6px_rgba(0,90,156,0.45)] transition-all hover:-translate-y-0.5"
                   >
-                    Read security guide <ArrowRight size={16} />
+                    Read security guide <ArrowRight size={15} />
                   </a>
 
                   <a
                     href="#what-is-php"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#D8BFB0] bg-white/70 px-5 py-3 text-sm font-bold text-[#713D35] transition hover:bg-white"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#c8ddf0] bg-white px-5 py-3 text-sm font-semibold text-[#071426] transition-colors hover:border-[#005a9c] hover:text-[#005a9c]"
                   >
-                    Learn PHP basics <BookOpen size={16} />
+                    Learn PHP basics <BookOpen size={15} />
                   </a>
                 </div>
-
-            
-        
               </div>
 
-              <div className="relative mx-auto w-full max-w-[500px]">
-                <div className="absolute -inset-3 rounded-[30px] bg-white/60 blur-xl" />
-                <div className="relative overflow-hidden rounded-[24px] border border-[#E6D2C4] bg-white shadow-[0_24px_65px_rgba(63,42,27,0.16)]">
-                  <Image
-                    src="/images/php-85.png"
-                    alt="PHP 8.5 programming guide cover"
-                    width={1024}
-                    height={1536}
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 44vw"
-                    className="h-auto w-full object-cover"
-                  />
+              {/* Clean Code & Patched Versions Overview Panel */}
+              <div className="pro-card-dark-static mx-auto w-full max-w-[490px] overflow-hidden rounded-2xl text-white">
+                <div className="flex items-center justify-between border-b border-[#193354] px-4 py-3">
+                  <div className="flex items-center gap-2">
+                    <Terminal size={14} className="text-[#7dd3fc]" />
+                    <span className="mono-font text-xs text-slate-300">
+                      php-8.5-overview.php
+                    </span>
+                  </div>
+                  <span className="mono-font rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300">
+                    v8.5.12+ patched
+                  </span>
                 </div>
 
+                <div className="p-5">
+                  <pre className="mono-font overflow-x-auto text-xs leading-7 text-slate-200 sm:text-[13px]">
+                    <code>{`<?php
+function normalizeName(string $input): string {
+    return $input
+        |> trim(...)
+        |> strtolower(...);
+}
+
+echo normalizeName("  RAJAT  "); // rajat`}</code>
+                  </pre>
+
+                  <div className="mt-5 grid grid-cols-2 gap-2.5 border-t border-[#193354] pt-4 text-xs">
+                    {fixedVersions.map(([branch, ver]) => (
+                      <div
+                        key={branch}
+                        className="flex items-center justify-between rounded-lg border border-[#193354] bg-[#071426]/90 px-3 py-2"
+                      >
+                        <span className="font-semibold text-slate-300">
+                          {branch}
+                        </span>
+                        <span className="mono-font font-semibold text-emerald-400">
+                          {ver}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </header>
 
-          <div className="container-page grid min-w-0 gap-10 py-8 sm:py-14 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-14">
+          {/* ARTICLE BODY + TOC */}
+          <div className="container-page grid min-w-0 gap-10 py-10 sm:py-14 lg:grid-cols-[minmax(0,1fr)_270px] lg:gap-14">
             <div className="min-w-0">
               {/* WHAT IS PHP */}
-              <section id="what-is-php" className="scroll-mt-32">
+              <section id="what-is-php" className="scroll-mt-28">
                 <SectionTitle
                   number="01"
                   eyebrow="Start with the basics"
                   title="What is PHP?"
-                   />
+                />
 
-                <p className="text-[16px] leading-8 text-[#625950]">
+                <p className="text-base leading-8 text-[#43556b]">
                   PHP is a server-side programming language used to build
-                  dynamic websites, REST APIs, content management systems,
-                  and e-commerce applications. It allows developers to
-                  process requests, validate form data, implement business
-                  logic, communicate with databases, and return responses
-                  to browsers.
+                  dynamic websites, REST APIs, content management systems, and
+                  e-commerce applications. It processes requests, validates form
+                  data, runs business logic, queries databases, and returns
+                  responses to browsers.
                 </p>
 
-<div className="my-8 grid gap-4 sm:grid-cols-3">
-  {[
-    {
-      number: "01",
-      icon: Monitor,
-      title: "Frontend",
-      subtitle: "Client Side",
-      text: "The browser renders the interface, displays content, and sends HTTP requests to the backend.",
-      tags: ["HTML", "CSS", "JavaScript"],
-      iconBg: "bg-[#F7E5DF]",
-      iconColor: "text-[#A6504A]",
-      numberColor: "text-[#A6504A]",
-    },
-    {
-      number: "02",
-      icon: Server,
-      title: "PHP Backend",
-      subtitle: "Server Side",
-      text: "PHP processes requests, validates input, handles business logic, and generates responses.",
-      tags: ["Validation", "Logic", "Authentication"],
-      iconBg: "bg-[#7A3F48]",
-      iconColor: "text-white",
-      numberColor: "text-[#7A3F48]",
-    },
-    {
-      number: "03",
-      icon: Database,
-      title: "Database",
-      subtitle: "Data Layer",
-      text: "Stores and retrieves application data, such as user accounts, products, and orders.",
-      tags: ["MySQL", "CRUD"],
-      iconBg: "bg-[#E8EFE4]",
-      iconColor: "text-[#426B43]",
-      numberColor: "text-[#426B43]",
-    },
-  ].map(
-    ({
-      number,
-      icon: Icon,
-      title,
-      subtitle,
-      text,
-      tags,
-      iconBg,
-      iconColor,
-      numberColor,
-    }) => (
-      <div
-        key={title}
-        className="group relative overflow-hidden rounded-2xl border border-[#E8DCD2] bg-white p-5 shadow-[0_4px_18px_rgba(80,50,40,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C97989] hover:shadow-[0_12px_30px_rgba(122,63,72,0.10)]"
-      >
-        {/* Icon and Number */}
-        <div className="flex items-center justify-between">
-          <div
-            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${iconBg}`}
-          >
-            <Icon className={`h-6 w-6 ${iconColor}`} />
-          </div>
+                <div className="my-8 grid gap-4 sm:grid-cols-3">
+                  {[
+                    {
+                      number: "01",
+                      icon: Monitor,
+                      title: "Frontend",
+                      subtitle: "Client Side",
+                      text: "The browser renders the interface, displays content, and sends HTTP requests to the backend.",
+                      tags: ["HTML", "CSS", "JavaScript"],
+                    },
+                    {
+                      number: "02",
+                      icon: Server,
+                      title: "PHP Backend",
+                      subtitle: "Server Side",
+                      text: "PHP processes requests, validates input, handles business logic, and generates responses.",
+                      tags: ["Validation", "Logic", "Auth"],
+                    },
+                    {
+                      number: "03",
+                      icon: Database,
+                      title: "Database",
+                      subtitle: "Data Layer",
+                      text: "Stores and retrieves application data such as user accounts, products, and orders.",
+                      tags: ["MySQL", "CRUD"],
+                    },
+                  ].map(({ number, icon: Icon, title, subtitle, text, tags }) => (
+                    <div key={title} className="pro-card rounded-2xl p-5">
+                      <div className="flex items-center justify-between">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#c8ddf0] bg-[#edf4fa] text-[#005a9c]">
+                          <Icon size={20} />
+                        </div>
+                        <span className="mono-font text-xs font-bold text-[#005a9c]">
+                          {number}
+                        </span>
+                      </div>
 
-          <span
-            className={`text-sm font-bold tracking-widest opacity-70 ${numberColor}`}
-          >
-            {number}
-          </span>
-        </div>
+                      <div className="mt-4 flex flex-wrap items-center gap-2">
+                        <h3 className="text-base font-bold text-[#071426]">
+                          {title}
+                        </h3>
+                        <span className="rounded-full bg-[#edf4fa] px-2 py-0.5 text-[10px] font-semibold text-[#004478]">
+                          {subtitle}
+                        </span>
+                      </div>
 
-        {/* Title and Subtitle in One Row */}
-        <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1">
-          <h3 className="text-base font-bold tracking-tight text-[#29221F]">
-            {title}
-          </h3>
+                      <p className="mt-2.5 text-sm leading-6 text-[#43556b]">
+                        {text}
+                      </p>
 
-          <span className="rounded-full bg-[#F9E8E5] px-2 py-1 text-[10px] font-semibold text-[#A6504A]">
-            {subtitle}
-          </span>
-        </div>
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-md border border-[#d6e4f2] bg-[#f3f6fa] px-2 py-0.5 text-[11px] font-semibold text-[#004478]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
 
-        {/* Description */}
-        <p className="mt-3 text-sm leading-6 text-[#71665D]">
-          {text}
-        </p>
-
-        {/* Technology Tags */}
-        <div className="mt-5 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-[#E8DCD2] bg-[#FFF9F4] px-2.5 py-1 text-[10px] font-medium text-[#71665D]"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        {/* Hover Accent */}
-        <div className="absolute bottom-0 left-0 h-1 w-0 bg-[#A6504A] transition-all duration-300 group-hover:w-full" />
-      </div>
-    )
-  )}
-</div>
-
-                <div className="rounded-2xl border border-[#E8DCD2] bg-white p-5 sm:p-6">
-                  <h3 className="font-bold text-[22px] ">How PHP works</h3>
-                  <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                <div className="pro-card-static rounded-2xl p-5 sm:p-6">
+                  <h3 className="text-lg font-bold text-[#071426]">
+                    How PHP works
+                  </h3>
+                  <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     {[
                       ["01", "Browser", "A user requests a page."],
                       ["02", "Web server", "The request is routed to PHP."],
@@ -497,11 +506,20 @@ export default function Php85ArticlePage() {
                       ["05", "Response", "The server returns HTML or JSON."],
                       ["06", "Browser", "The result is displayed to the user."],
                     ].map(([number, title, text]) => (
-                      <div key={number} className="flex gap-3 rounded-xl bg-[#FFF9F4] p-4">
-                        <span className="text-[14px] font-bold text-[#A6504A]">{number}</span>
+                      <div
+                        key={number}
+                        className="flex gap-3 rounded-xl border border-[#dce5f0] bg-[#f3f6fa] p-4"
+                      >
+                        <span className="mono-font text-xs font-bold text-[#005a9c]">
+                          {number}
+                        </span>
                         <div>
-                          <h4 className="text-[15px] font-bold">{title}</h4>
-                          <p className="mt-1 text-[16px] leading-5 text-[#71665D]">{text}</p>
+                          <h4 className="text-sm font-bold text-[#071426]">
+                            {title}
+                          </h4>
+                          <p className="mt-0.5 text-sm leading-5 text-[#43556b]">
+                            {text}
+                          </p>
                         </div>
                       </div>
                     ))}
@@ -514,103 +532,103 @@ $name = "Rajat";
 echo "Hello, " . $name . "!";
 
 // Output: Hello, Rajat!`}</Code>
-
               </section>
 
               {/* SECURITY ALERT */}
-              <section id="security-alert" className="mt-8">
-                <div className="rounded-[26px] border border-red-200 bg-red-50 p-5 sm:p-7">
+              <section id="security-alert" className="mt-14 scroll-mt-28">
+                <div className="rounded-2xl border border-red-200 border-t-4 border-t-red-600 bg-red-50 p-6 shadow-sm sm:p-7">
                   <div className="flex items-start gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-100 text-red-700">
-                      <AlertTriangle size={25} />
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-700">
+                      <AlertTriangle size={22} />
                     </div>
 
                     <div className="min-w-0">
-                      <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-red-800">
+                      <p className="mono-font text-[11px] font-bold uppercase tracking-[0.16em] text-red-800">
                         Security advisory · October 21, 2026
                       </p>
 
-                      <h2 className="display-font mt-2 text-2xl leading-tight text-red-950 sm:text-3xl">
+                      <h2 className="display-font mt-2 text-2xl font-bold leading-tight text-red-950 sm:text-3xl">
                         Critical PHP vulnerabilities
                       </h2>
 
-                      <p className="mt-3 text-sm leading-7 text-red-900/80">
-                        On October 21, 2026, the PHP team announced two critical vulnerabilities
-                        (CVE-2026-109618 and CVE-2026-109619) that may allow
-                        unauthenticated remote code execution. “Unauthenticated”
-                        means an attacker may not need to sign in first. The PHP
-                        team says there is no complete workaround: install the
-                        appropriate fixed PHP release. Check the official notice
-                        and your hosting provider's package details before making
-                        a production change.
+                      <p className="mt-3 text-sm leading-7 text-red-900/90">
+                        On October 21, 2026, the PHP team announced two critical
+                        vulnerabilities (CVE-2026-109618 and CVE-2026-109619)
+                        that may allow unauthenticated remote code execution.
+                        There is no complete application-level workaround:
+                        install the fixed PHP release and verify your web-server
+                        package details before deploying changes.
                       </p>
 
                       <a
                         href="https://www.php.net/archive/2026.php#2026-10-21-5"
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-red-900 underline underline-offset-4"
+                        className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-red-900 underline underline-offset-4"
                       >
-                        Read official security advisory <ArrowUpRight size={15} />
+                        Read official security advisory{" "}
+                        <ArrowUpRight size={15} />
                       </a>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-8">
+                <div className="mt-10">
                   <SectionTitle
                     number="02"
                     eyebrow="Understand the problem"
                     title="What is the security issue?"
-                    description="Remote code execution is a serious risk because it may allow an attacker to execute code on a vulnerable server."
+                    description="Remote code execution is a severe risk because it may allow an attacker to execute code on a vulnerable server."
                   />
 
-                  <p className="text-[15px] leading-8 text-[#625950]">
-                    Think of PHP as the engine that runs the server-side part of a website.
-                    Updating your React components, WordPress theme, Laravel code,
-                    or database does not automatically update that engine. If the
-                    PHP runtime handling web requests is vulnerable, an attacker
-                    may be able to exploit the runtime before your application's
-                    own protections run. The exact exposure depends on the server
-                    setup; PHP identifies Apache mod_php as the highest-risk setup
-                    in this advisory. Treat the official PHP notice as the source
-                    of truth for affected builds and instructions.
+                  <p className="text-base leading-8 text-[#43556b]">
+                    Think of PHP as the engine that runs the server-side part of
+                    a website. Updating React components, WordPress themes, or
+                    Laravel dependencies does not automatically update that
+                    engine. If the PHP runtime handling web requests is
+                    unpatched, an attacker may trigger the flaw before
+                    application protections execute.
                   </p>
 
                   <SecurityFlowDiagram />
 
-                  <div className="my-6 rounded-2xl border border-[#E8DCD2] bg-white p-5 sm:p-6">
-                    <h3 className="text-lg font-bold text-[#211D1A]">
+                  <div className="pro-card-static my-6 rounded-2xl p-5 sm:p-6">
+                    <h3 className="text-lg font-bold text-[#071426]">
                       Important terms, explained simply
                     </h3>
-                    <dl className="mt-4 space-y-4">
+                    <dl className="mt-4 grid gap-4 sm:grid-cols-2">
                       <div>
-                        <dt className="font-bold text-[#7A3F48]">Vulnerability</dt>
-                        <dd className="mt-1 text-sm leading-6 text-[#71665D]">
-                          A weakness in software that may be abused to make it
+                        <dt className="font-bold text-[#005a9c]">
+                          Vulnerability
+                        </dt>
+                        <dd className="mt-1 text-sm leading-6 text-[#43556b]">
+                          A weakness in software that can be abused to make it
                           behave in an unintended or unsafe way.
                         </dd>
                       </div>
                       <div>
-                        <dt className="font-bold text-[#7A3F48]">Remote code execution (RCE)</dt>
-                        <dd className="mt-1 text-sm leading-6 text-[#71665D]">
-                          A severe class of flaw in which an attacker can cause
-                          code to run on a remote system. If successful, this can
-                          threaten the server and the applications or data it can access.
+                        <dt className="font-bold text-[#005a9c]">
+                          Remote code execution (RCE)
+                        </dt>
+                        <dd className="mt-1 text-sm leading-6 text-[#43556b]">
+                          A flaw allowing an attacker to execute arbitrary code
+                          on a remote server.
                         </dd>
                       </div>
                       <div>
-                        <dt className="font-bold text-[#7A3F48]">Unauthenticated</dt>
-                        <dd className="mt-1 text-sm leading-6 text-[#71665D]">
-                          The attacker may not need a valid account or login
-                          session before attempting the attack.
+                        <dt className="font-bold text-[#005a9c]">
+                          Unauthenticated
+                        </dt>
+                        <dd className="mt-1 text-sm leading-6 text-[#43556b]">
+                          Exploitation may occur without needing a valid account
+                          or login session.
                         </dd>
                       </div>
                       <div>
-                        <dt className="font-bold text-[#7A3F48]">PHP runtime</dt>
-                        <dd className="mt-1 text-sm leading-6 text-[#71665D]">
-                          The installed PHP interpreter and related components
-                          that execute PHP code on your server.
+                        <dt className="font-bold text-[#005a9c]">PHP runtime</dt>
+                        <dd className="mt-1 text-sm leading-6 text-[#43556b]">
+                          The installed PHP interpreter and SAPI components that
+                          execute PHP code on the server.
                         </dd>
                       </div>
                     </dl>
@@ -621,26 +639,31 @@ echo "Hello, " . $name . "!";
                       {
                         icon: Bug,
                         title: "Vulnerable runtime",
-                        text: "A server runs a PHP build that does not contain the relevant security fixes.",
+                        text: "A server runs a PHP build missing the security fixes.",
                       },
                       {
                         icon: Globe,
                         title: "Potential exploitation",
-                        text: "A specially crafted request may trigger a vulnerability under the conditions described in the advisory.",
+                        text: "A specially crafted HTTP request triggers the flaw under affected configurations.",
                       },
                       {
                         icon: ShieldCheck,
                         title: "Potential impact",
-                        text: "Depending on the vulnerability, successful exploitation can compromise the server or application.",
+                        text: "Successful exploitation can compromise server integrity and hosted applications.",
                       },
                     ].map(({ icon: Icon, title, text }) => (
-                      <div key={title} className="flex gap-4 rounded-2xl border border-[#E8DCD2] bg-white p-5">
+                      <div
+                        key={title}
+                        className="pro-card flex gap-4 rounded-2xl p-5"
+                      >
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-700">
-                          <Icon size={20} />
+                          <Icon size={19} />
                         </div>
                         <div>
-                          <h3 className="font-bold">{title}</h3>
-                          <p className="mt-1 text-sm leading-7 text-[#71665D]">{text}</p>
+                          <h3 className="font-bold text-[#071426]">{title}</h3>
+                          <p className="mt-1 text-sm leading-6 text-[#43556b]">
+                            {text}
+                          </p>
                         </div>
                       </div>
                     ))}
@@ -649,7 +672,7 @@ echo "Hello, " . $name . "!";
               </section>
 
               {/* PATCHED VERSIONS */}
-              <section id="understanding-risk" className="mt-16 scroll-mt-32 sm:mt-20">
+              <section id="understanding-risk" className="mt-14 scroll-mt-28">
                 <SectionTitle
                   number="03"
                   eyebrow="Check your installation"
@@ -657,149 +680,137 @@ echo "Hello, " . $name . "!";
                   description="Verify the fixed release for your branch against the official advisory and your hosting provider's package information."
                 />
 
-                <div className="overflow-hidden rounded-2xl border border-[#E8DCD2] bg-white">
-                  <div className="grid grid-cols-2 gap-3 border-b border-[#E8DCD2] bg-[#F8EEE6] px-4 py-3 text-xs font-bold uppercase tracking-wide text-[#713D35]">
+                <div className="pro-card-static overflow-hidden rounded-2xl">
+                  <div className="grid grid-cols-2 gap-3 border-b border-[#dce5f0] bg-[#f3f6fa] px-5 py-3 text-xs font-bold uppercase tracking-wide text-[#33465c]">
                     <span>PHP branch</span>
                     <span>Reported fixed release</span>
                   </div>
 
                   {fixedVersions.map(([branch, version]) => (
-                    <div key={branch} className="grid grid-cols-2 items-center gap-3 border-b border-[#F0E7E0] px-4 py-4 last:border-0">
-                      <span className="text-sm font-semibold">{branch}</span>
-                      <span className="w-fit rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800">
+                    <div
+                      key={branch}
+                      className="grid grid-cols-2 items-center gap-3 border-b border-[#e8eff7] px-5 py-4 last:border-0"
+                    >
+                      <span className="text-sm font-bold text-[#071426]">
+                        {branch}
+                      </span>
+                      <span className="mono-font w-fit rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
                         {version}
                       </span>
                     </div>
                   ))}
                 </div>
 
-                <p className="mt-4 text-xs leading-6 text-[#71665D]">
-                  These are the PHP team's fixed releases for the two vulnerabilities
-                  announced on October 21, 2026, not a guarantee that each branch
-                  is suitable for every project. Confirm your vendor's package
-                  version and whether any security backport is documented. A fixed
-                  release does not protect against every other vulnerability.
-                </p>
-
-                <Callout title="Application updates are not runtime patches" type="warning">
+                <Callout
+                  title="Application updates are not runtime patches"
+                  type="warning"
+                >
                   Updating WordPress, Magento, Laravel, or a theme does not
-                  necessarily update the PHP runtime. Verify the PHP version
-                  that actually serves web requests.
+                  update the PHP binary itself. Always confirm the runtime
+                  version serving live HTTP requests.
                 </Callout>
               </section>
 
               {/* FIX GUIDE */}
-              <section id="how-to-fix" className="mt-16 scroll-mt-32 sm:mt-20">
+              <section id="how-to-fix" className="mt-14 scroll-mt-28">
                 <SectionTitle
                   number="04"
                   eyebrow="Practical remediation"
                   title="How to fix the PHP security issue"
-                  description="Check compatibility, back up your application, apply the appropriate fixed runtime, and test before production deployment."
+                  description="Check compatibility, back up your application, apply the fixed runtime, and verify in staging before production rollout."
                 />
 
                 <Step number="01" title="Check the PHP CLI version">
                   Run this command in your terminal:
-
                   <Code label="Terminal">{`php -v`}</Code>
-
-                  It displays the PHP version available to your command line. For example,
-                  your terminal might use PHP 8.5 while your website still runs PHP
-                  8.4 through Apache or PHP-FPM. That mismatch is why this check is
-                  necessary but not sufficient.
+                  Your CLI version may differ from the PHP version used by
+                  Apache or PHP-FPM.
                 </Step>
 
                 <Step number="02" title="Check the web-server version">
-                  Review PHP-FPM, Apache, LiteSpeed, or your hosting control panel and ask
-                  your host which PHP package serves the domain. If you create a
-                  temporary PHP diagnostic page, restrict access to it and delete
-                  it immediately after checking; do not leave phpinfo() publicly
-                  accessible. A CLI version check alone does not prove that website
-                  requests use a patched build.
+                  Verify PHP-FPM, Apache, LiteSpeed, or your hosting control
+                  panel configuration to confirm which PHP package actually
+                  serves web traffic.
                 </Step>
 
                 <Step number="03" title="Check framework compatibility">
-                  Review your exact Laravel, CodeIgniter, Magento, WordPress,
-                  Composer dependencies, and PHP extensions. Select a fixed
-                  version supported by the project and hosting environment.
+                  Review Laravel, CodeIgniter, Magento, WordPress, Composer
+                  packages, and active PHP extensions before upgrading.
                 </Step>
 
                 <Step number="04" title="Back up your application">
-                  Back up source code, database data, environment configuration,
-                  and deployment settings. Prepare a rollback plan before
-                  changing the runtime.
+                  Back up source code, database dumps, and environment
+                  configuration with a tested rollback path.
                 </Step>
 
-                <Step number="05" title="Install the appropriate fixed package">
-                  Use an official PHP distribution or trusted operating-system
-                  or hosting-provider package. Confirm the patch level for the
-                  actual runtime that serves the website.
+                <Step number="05" title="Install the fixed release">
+                  Use an official PHP package or trusted OS/hosting vendor
+                  package and confirm the active runtime version.
                 </Step>
 
                 <Step number="06" title="Test and verify">
-                  Test authentication, forms, APIs, database operations,
-                  scheduled tasks, and important pages. Review PHP and
+                  Verify authentication, forms, APIs, scheduled tasks, and
                   application logs after deployment.
                 </Step>
 
                 <Callout title="Useful verification commands">
                   <Code label="Terminal">{`php -v
 composer check-platform-reqs`}</Code>
-                  Run Composer checks from your project directory. Also verify
-                  the web-server runtime independently; these commands alone
-                  cannot prove that a live website is patched.
+                  Run Composer checks inside your project directory and verify
+                  the web-server runtime separately.
                 </Callout>
               </section>
 
               {/* PHP FEATURES */}
-              <section id="php-features" className="mt-16 scroll-mt-32 sm:mt-20">
+              <section id="php-features" className="mt-14 scroll-mt-28">
                 <SectionTitle
                   number="05"
                   eyebrow="Learn the language"
                   title="Useful PHP 8.5 features"
-                  description="PHP 8.5 introduced these language improvements. They are separate from the
-                    October 2026 security fixes and do not themselves remediate the
-                    vulnerabilities described above. Use these examples only on a
-                    PHP 8.5-compatible environment."
+                  description="PHP 8.5 introduced language improvements separate from the October 2026 security patches. Use these examples on a PHP 8.5-compatible runtime."
                 />
 
                 <div className="space-y-5">
-                  {features.map(({ number, icon: Icon, title, description, code, detail }) => (
-                    <div key={number} className="rounded-[24px] border border-[#E8DCD2] bg-white p-5 sm:p-7">
-                      <div className="flex items-start gap-4">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F8EEE6] text-[#A6504A]">
-                          <Icon size={22} />
+                  {features.map(
+                    ({ number, icon: Icon, title, description, code, detail }) => (
+                      <div
+                        key={number}
+                        className="pro-card rounded-2xl p-5 sm:p-7"
+                      >
+                        <div className="flex items-start gap-4">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#c8ddf0] bg-[#edf4fa] text-[#005a9c]">
+                            <Icon size={21} />
+                          </div>
+
+                          <div className="min-w-0 flex-1">
+                            <p className="mono-font text-[10px] font-bold uppercase tracking-[0.16em] text-[#005a9c]">
+                              Feature {number}
+                            </p>
+                            <h3 className="mt-1 text-xl font-bold text-[#071426]">
+                              {title}
+                            </h3>
+                            <p className="mt-1.5 text-sm leading-7 text-[#43556b]">
+                              {description}
+                            </p>
+                          </div>
                         </div>
 
-                        <div className="min-w-0 flex-1">
-                          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#A6504A]">
-                            Feature {number}
-                          </p>
-                          <h3 className="mt-1 text-xl font-bold">{title}</h3>
-                          <p className="mt-2 text-sm leading-7 text-[#71665D]">
-                            {description}
+                        <Code label="PHP 8.5 example">{`<?php\n${code}`}</Code>
+
+                        <div className="flex gap-3 rounded-xl border border-[#dce5f0] bg-[#f3f6fa] p-4">
+                          <Zap className="mt-0.5 h-4 w-4 shrink-0 text-[#005a9c]" />
+                          <p className="text-sm leading-6 text-[#43556b]">
+                            {detail}
                           </p>
                         </div>
                       </div>
-
-                      <Code label="PHP 8.5 example">{`<?php\n${code}`}</Code>
-
-                      <div className="flex gap-3 rounded-xl bg-[#FFF9F4] p-4">
-                        <Zap className="mt-0.5 h-4 w-4 shrink-0 text-[#A6504A]" />
-                        <p className="text-sm leading-7 text-[#625950]">{detail}</p>
-                      </div>
-                    </div>
-                  ))}
+                    )
+                  )}
                 </div>
-
-                <Callout title="Test new syntax before using it">
-                  Confirm that your installed PHP version supports each feature.
-                  Run examples in a development environment before introducing
-                  newer syntax into a project running an older PHP version.
-                </Callout>
               </section>
 
               {/* CHECKLIST */}
-              <section id="upgrade-checklist" className="mt-16 scroll-mt-32 sm:mt-20">
+              <section id="upgrade-checklist" className="mt-14 scroll-mt-28">
                 <SectionTitle
                   number="06"
                   eyebrow="Production readiness"
@@ -817,56 +828,70 @@ composer check-platform-reqs`}</Code>
                     "Verify the live runtime and review logs.",
                     "Keep a tested rollback plan available.",
                   ].map((item) => (
-                    <div key={item} className="flex items-start gap-3 rounded-xl border border-[#E8DCD2] bg-white p-4">
-                      <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
-                      <p className="text-sm leading-6 text-[#625950]">{item}</p>
+                    <div
+                      key={item}
+                      className="pro-card flex items-start gap-3 rounded-xl p-4"
+                    >
+                      <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                      <p className="text-sm leading-6 text-[#33465c]">{item}</p>
                     </div>
                   ))}
                 </div>
               </section>
 
               {/* SUMMARY */}
-              <section id="summary" className="mt-16 scroll-mt-32 rounded-[26px] bg-[#211D1A] p-6 text-white sm:mt-20 sm:p-9">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-[#E5A486]">
-                  <ShieldCheck size={25} />
+              <section
+                id="summary"
+                className="pro-card-dark-static mt-14 scroll-mt-28 rounded-2xl p-6 text-white sm:p-9"
+              >
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#005a9c]/35 text-[#7dd3fc]">
+                  <ShieldCheck size={23} />
                 </div>
 
-                <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#E5A486]">
+                <p className="mono-font mt-5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#7dd3fc]">
                   Key takeaways
                 </p>
 
-                <h2 className="display-font mt-3 text-3xl leading-tight sm:text-4xl">
-                  Secure the runtime. Test the application. Verify the fix.
+                <h2 className="display-font mt-2.5 text-2xl font-bold leading-tight sm:text-4xl">
+                  Secure the runtime. Test the app. Verify the fix.
                 </h2>
 
-                <p className="mt-4 text-sm leading-7 text-white/75">
-                  PHP security updates and new language features serve different
-                  purposes. Respond to security advisories with the appropriate
-                  fixed runtime, check compatibility, and validate the deployed
-                  result.
+                <p className="mt-4 text-sm leading-7 text-slate-300">
+                  Runtime security patches and new language features serve
+                  different purposes. Apply the fixed PHP release first, verify
+                  compatibility, and test every critical route in production.
                 </p>
 
                 <Link
                   href="/blog"
-                  className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#E5A486] px-5 py-3 text-sm font-bold text-[#211D1A] transition hover:bg-white"
+                  className="mt-7 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0284c7] to-[#005a9c] px-5 py-3 text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5"
                 >
-                  Explore more articles <ArrowRight size={16} />
+                  Explore more articles <ArrowRight size={15} />
                 </Link>
               </section>
 
               {/* OFFICIAL REFERENCES */}
-              <section className="mt-10 border-t border-[#E8DCD2] pt-7">
-                <h2 className="flex items-center gap-2 font-bold">
-                  <BookOpen size={19} className="text-[#A6504A]" />
+              <section className="mt-10 border-t border-[#dce5f0] pt-7">
+                <h2 className="flex items-center gap-2 font-bold text-[#071426]">
+                  <BookOpen size={18} className="text-[#005a9c]" />
                   Official references
                 </h2>
 
-                <ul className="mt-4 space-y-3 text-sm leading-6">
+                <ul className="mt-4 space-y-2.5 text-sm leading-6">
                   {[
-                    ["October 21, 2026 PHP security advisory", "https://www.php.net/archive/2026.php#2026-10-21-5"],
-                    ["PHP 8.5 release announcement", "https://www.php.net/releases/8.5/en.php"],
+                    [
+                      "October 21, 2026 PHP security advisory",
+                      "https://www.php.net/archive/2026.php#2026-10-21-5",
+                    ],
+                    [
+                      "PHP 8.5 release announcement",
+                      "https://www.php.net/releases/8.5/en.php",
+                    ],
                     ["PHP changelog", "https://www.php.net/ChangeLog-8.php"],
-                    ["PHP 8.5 migration guide", "https://www.php.net/manual/en/migration85.php"],
+                    [
+                      "PHP 8.5 migration guide",
+                      "https://www.php.net/manual/en/migration85.php",
+                    ],
                     ["PHP official downloads", "https://www.php.net/downloads.php"],
                   ].map(([title, url]) => (
                     <li key={url}>
@@ -874,53 +899,54 @@ composer check-platform-reqs`}</Code>
                         href={url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 text-[#92553D] underline decoration-[#D5B3A2] underline-offset-4 hover:text-[#211D1A]"
+                        className="inline-flex items-center gap-1.5 text-[#005a9c] underline decoration-[#b8cfe6] underline-offset-4 hover:text-[#004478]"
                       >
                         {title} <ArrowUpRight size={14} />
                       </a>
                     </li>
                   ))}
                 </ul>
-
-                <p className="mt-6 text-xs leading-6 text-[#8A7D73]">
-                  Educational content. Verify the current official advisory
-                  and vendor instructions before deploying a security update.
-                </p>
               </section>
             </div>
 
             {/* TABLE OF CONTENTS */}
             <aside className="hidden lg:block">
-              <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-2xl border border-[#E8DCD2] bg-white/95 p-5 shadow-[0_10px_35px_rgba(63,42,27,0.05)] backdrop-blur">
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#A6504A]">
-                  <BookOpen size={14} className="mr-2 inline" />
+              <div className="pro-card-static sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-2xl p-5">
+                <p className="mono-font text-[11px] font-bold uppercase tracking-[0.18em] text-[#005a9c]">
+                  <BookOpen size={13} className="mr-1.5 inline" />
                   On this page
                 </p>
 
-                <nav aria-label="Article table of contents" className="mt-4 space-y-1">
+                <nav
+                  aria-label="Article table of contents"
+                  className="mt-4 space-y-1"
+                >
                   {sections.map(([label, id], index) => (
                     <a
                       key={id}
                       href={`#${id}`}
-                      className="group flex items-start gap-3 rounded-xl px-3 py-2.5 text-sm text-[#625950] transition hover:bg-[#FFF0E7] hover:text-[#A6504A]"
+                      className="group flex items-start gap-2.5 rounded-xl px-3 py-2 text-sm text-[#43556b] transition-colors hover:bg-[#edf4fa] hover:text-[#005a9c]"
                     >
-                      <span className="pt-0.5 text-[10px] font-bold text-[#B99A89]">
+                      <span className="mono-font pt-0.5 text-[10px] font-bold text-[#64748b]">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <span className="flex-1">{label}</span>
-                      <ChevronRight size={14} className="mt-0.5 opacity-0 transition group-hover:opacity-100" />
+                      <ChevronRight
+                        size={14}
+                        className="mt-0.5 opacity-0 transition group-hover:opacity-100"
+                      />
                     </a>
                   ))}
                 </nav>
 
-                <div className="mt-5 rounded-xl bg-[#F8EEE6] p-4">
-                  <ShieldCheck size={18} className="text-[#A6504A]" />
-                  <p className="mt-2 text-xs font-bold text-[#713D35]">
+                <div className="mt-5 rounded-xl border border-[#c8ddf0] bg-[#edf4fa] p-4">
+                  <ShieldCheck size={18} className="text-[#005a9c]" />
+                  <p className="mt-2 text-xs font-bold text-[#071426]">
                     Quick reminder
                   </p>
-                  <p className="mt-1 text-xs leading-5 text-[#71665D]">
-                    Check the PHP runtime used by your website, not only
-                    the CLI version.
+                  <p className="mt-1 text-xs leading-5 text-[#43556b]">
+                    Check the PHP runtime used by your web server, not only the
+                    CLI version.
                   </p>
                 </div>
               </div>

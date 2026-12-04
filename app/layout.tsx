@@ -1,44 +1,91 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import { SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
-const SITE_URL = "https://rajat-mishra-portfolio.vercel.app";
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "Rajat Mishra | Full Stack Developer in Lucknow, India",
+    default: "Rajat Mishra | Full Stack Developer & Expert in Lucknow",
     template: "%s | Rajat Mishra",
   },
 
   description:
-    "Full Stack Developer in Lucknow building web apps with React, Next.js, PHP and Laravel. Explore Rajat Mishra portfolio projects and experience.",
+    "Full Stack Developer & Expert in Lucknow building React, Next.js, PHP & Laravel web apps. View Rajat Mishra's work.",
+
+  keywords: [
+    "Full Stack Developer",
+    "Full Stack Developer in Lucknow",
+    "Full Stack Expert in Lucknow",
+    "Full Stack Web Developer Lucknow",
+    "Rajat Mishra",
+    "Rajat Mishra Full Stack Developer",
+    "React Developer in Lucknow",
+    "Next.js Developer in Lucknow",
+    "PHP Laravel Developer Lucknow",
+    "Web Developer in Lucknow",
+    "Web Developer Gomti Nagar Lucknow",
+    "Web Developer Vibhuti Khand Lucknow",
+    "Hire Full Stack Developer Lucknow",
+  ],
+
+  authors: [{ name: "Rajat Mishra", url: SITE_URL }],
+  creator: "Rajat Mishra",
+  publisher: "Rajat Mishra",
 
   icons: {
-    icon: "/favicon.png",
-    shortcut: "/favicon.png",
-    apple: "/apple-touch-icon.png",
-  },  
-
-  alternates: {
-    canonical: "/",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.png", type: "image/png", sizes: "48x48" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
 
   openGraph: {
-    title: "Rajat Mishra | Full Stack Developer in Lucknow",
+    title: "Rajat Mishra | Full Stack Developer & Expert in Lucknow",
     description:
-      "Explore the portfolio of Rajat Mishra, a Full Stack Developer in Lucknow specializing in React.js, Next.js, PHP and Laravel.",
+      "Full Stack Developer & Expert in Lucknow building React, Next.js, PHP & Laravel web apps. View Rajat Mishra's work.",
     url: SITE_URL,
     siteName: "Rajat Mishra Portfolio",
     locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: "/images/projects/portfolio-showcase.webp",
+        width: 1440,
+        height: 900,
+        alt: "Rajat Mishra — Full Stack Developer & Expert in Lucknow",
+      },
+    ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Rajat Mishra | Full Stack Developer",
+    title: "Rajat Mishra | Full Stack Developer & Expert in Lucknow",
     description:
-      "Full Stack Developer in Lucknow, India. Explore my projects, skills and experience.",
+      "Full Stack Developer & Expert in Lucknow building React, Next.js, PHP & Laravel web apps. View Rajat Mishra's work.",
+    images: ["/images/projects/portfolio-showcase.webp"],
   },
 
   robots: {
@@ -60,8 +107,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}>
+      <head>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-WFL9L6NT"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+          }}
+        />
+      </head>
+      <body className="min-h-screen bg-[#f3f6fa] text-[#071426] antialiased">
+        {children}
+        <FloatingWhatsApp />
+      </body>
     </html>
   );
 }
