@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { SITE_URL } from "@/lib/seo";
+import Script from "next/script";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -19,6 +20,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  verification: {
+    google: 'UaC_wYC2qhgumwfdDbsZXVSQQlXgdK4uFipOyqiSLzw',
+  },
   metadataBase: new URL(SITE_URL),
 
   title: {
@@ -108,19 +112,26 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}>
-      <head>
-        <script
-          async
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-WFL9L6NT"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`,
-          }}
-        />
-      </head>
+      
+<head>
+  <Script
+    src="https://www.googletagmanager.com/gtag/js?id=G-2HWKCV53CH"
+    strategy="beforeInteractive"
+  />
+
+  <Script
+    id="google-analytics"
+    strategy="beforeInteractive"
+  >
+    {`
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-2HWKCV53CH');
+    `}
+  </Script>
+</head>
+
       <body className="min-h-screen bg-[#f3f6fa] text-[#071426] antialiased">
         {children}
         <FloatingWhatsApp />
