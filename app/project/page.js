@@ -18,7 +18,7 @@ export const metadata = {
     "Full Stack Developer Projects",
     "Full Stack Expert in Lucknow",
     "React Next.js Portfolio Lucknow",
-    "PHP Laravel Projects Lucknow",
+    "PHP CodeIgniter 4 & Symfony Projects Lucknow",
     "Magento WordPress Developer Lucknow",
   ],
   alternates: buildAlternates("/project"),
@@ -106,15 +106,16 @@ export default function ProjectPage() {
               <div className="flex items-center gap-2 text-[#7dd3fc]">
                 <Sparkles size={16} />
                 <p className="mono-font text-xs font-semibold uppercase tracking-[0.18em]">
-                  Have something in mind?
+                  Next Release
                 </p>
               </div>
               <h2 className="display-font mt-3 text-3xl font-bold leading-tight sm:text-4xl">
-                Let&apos;s build your next web product.
+                Planning a custom build or site upgrade?
               </h2>
               <p className="mt-3 text-sm leading-7 text-slate-300/80 sm:text-base">
-                Open to conversations about full-stack applications, custom
-                business websites, and e-commerce storefronts.
+                Share what you are launching—whether a SaaS dashboard,
+                custom e-commerce storefront, or business portal—and we will
+                map a clear delivery timeline.
               </p>
             </div>
 

@@ -12,8 +12,8 @@ const services = [
   {
     no: "02",
     title: "Backend & APIs",
-    text: "Dependable PHP, Laravel, and CodeIgniter 4 systems with structured MySQL databases and REST APIs.",
-    tags: ["PHP", "Laravel", "MySQL", "REST APIs"],
+    text: "Dependable PHP, CodeIgniter 4, and Symfony systems with structured MySQL databases and REST APIs.",
+    tags: ["PHP", "CodeIgniter 4", "Symfony", "MySQL"],
     icon: Layers3,
   },
   {
@@ -45,10 +45,19 @@ export default function Services() {
             </h2>
           </div>
 
-          <p className="max-w-md text-sm leading-6 text-[#43556b] sm:text-base">
-            End-to-end web development spanning clean UI architecture, backend
-            APIs, and high-performing e-commerce platforms.
-          </p>
+          <div className="max-w-xl">
+            <p className="text-sm leading-6 text-[#43556b] sm:text-base">
+              End-to-end engineering spanning clean UI architecture, backend
+              APIs, and high-performing commerce platforms.
+            </p>
+            <Link
+              href="/services"
+              className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#005a9c] transition-colors hover:text-[#004478]"
+            >
+              Compare deliverables &amp; FAQs
+              <ArrowUpRight size={13} />
+            </Link>
+          </div>
         </div>
 
         {/* Services Grid */}

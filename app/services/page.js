@@ -25,12 +25,12 @@ export const metadata = {
     absolute: "Web Services in Lucknow | Full Stack Expert – Rajat Mishra",
   },
   description:
-    "Full stack web development, React, Next.js, PHP, Laravel & Magento services by Rajat Mishra in Lucknow.",
+    "Full stack web development, React, Next.js, PHP, CodeIgniter 4, Symfony & Magento services by Rajat Mishra in Lucknow.",
   keywords: [
     "Full Stack Web Development Services Lucknow",
     "Full Stack Expert in Lucknow",
     "React Next.js Developer Lucknow",
-    "PHP Laravel Developer Lucknow",
+    "PHP CodeIgniter 4 & Symfony Developer Lucknow",
     "Magento 2 Hyva Developer India",
     "WordPress Website Developer Lucknow",
   ],
@@ -38,7 +38,7 @@ export const metadata = {
   openGraph: {
     title: "Web Services in Lucknow | Full Stack Expert – Rajat Mishra",
     description:
-      "Full stack web development, React, Next.js, PHP, Laravel & Magento services by Rajat Mishra in Lucknow.",
+      "Full stack web development, React, Next.js, PHP, CodeIgniter 4, Symfony & Magento services by Rajat Mishra in Lucknow.",
     url: buildUrl("/services"),
     siteName: "Rajat Mishra Portfolio",
     locale: "en_IN",
@@ -70,12 +70,12 @@ const servicePillars = [
       "Dependable server-side architectures, clean relational schemas, and secure API integrations tailored to business logic.",
     icon: Layers3,
     deliverables: [
-      "PHP, Laravel & CodeIgniter 4 applications",
+      "PHP, CodeIgniter 4 & Symfony applications",
       "MySQL schema design & query optimization",
       "Authentication, admin panels & role control",
       "PDF generation, email automation & webhooks",
     ],
-    stack: ["PHP", "Laravel", "CodeIgniter 4", "MySQL"],
+    stack: ["PHP", "CodeIgniter 4", "Symfony", "MySQL"],
   },
   {
     no: "03",
@@ -139,26 +139,26 @@ const engagementModels = [
 const workflowSteps = [
   {
     step: "01",
-    title: "Discovery & Scope",
-    text: "Align on goals, target users, required features, and technical constraints before writing code.",
+    title: "Scope & Estimate",
+    text: "Confirm key workflows, third-party integrations, target timeline, and milestone pricing before kickoff.",
     icon: Globe,
   },
   {
     step: "02",
-    title: "Architecture & UI",
-    text: "Plan page structure, database models, and responsive component layouts for clarity.",
+    title: "Prototype & Schema",
+    text: "Approve page wireframes, relational database tables, and API contracts early so revisions stay inexpensive.",
     icon: Database,
   },
   {
     step: "03",
-    title: "Iterative Build",
-    text: "Ship clean frontend and backend modules with regular staging previews you can test early.",
+    title: "Staging Previews",
+    text: "Review working builds on a live preview link as modules are completed—no waiting until launch week.",
     icon: Code2,
   },
   {
     step: "04",
-    title: "Launch & Verify",
-    text: "Test cross-device behavior, SEO tags, forms, and server logs prior to production release.",
+    title: "QA & Handover",
+    text: "Verify Core Web Vitals, forms, SEO metadata, and Git repository handover prior to going live.",
     icon: Rocket,
   },
 ];
@@ -202,8 +202,9 @@ export default function ServicesPage() {
 
                 <p className="mt-5 max-w-xl text-base leading-7 text-[#43556b] sm:text-[17px] sm:leading-8">
                   From high-converting React and Next.js interfaces to custom
-                  PHP, Laravel, WordPress, and Magento 2 backends—engineered for
-                  speed, clarity, and long-term reliability.
+                  PHP, CodeIgniter 4, Symfony, WordPress, and Magento 2
+                  backends—engineered for speed, clarity, and long-term
+                  reliability.
                 </p>
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -298,18 +299,16 @@ export default function ServicesPage() {
 
                 <div className="mt-4 grid grid-cols-3 divide-x divide-[#193354] rounded-xl border border-[#193354] bg-[#071426]/80 py-3 text-center">
                   <div>
-                    <p className="text-base font-bold text-white">2+ yrs</p>
-                    <p className="text-[11px] text-slate-400">Experience</p>
+                    <p className="text-base font-bold text-white">&lt; 24h</p>
+                    <p className="text-[11px] text-slate-400">Initial Reply</p>
                   </div>
                   <div>
-                    <p className="text-base font-bold text-white">
-                      {projects.length}+
-                    </p>
-                    <p className="text-[11px] text-slate-400">Live Sites</p>
+                    <p className="text-base font-bold text-white">1–6 wk</p>
+                    <p className="text-[11px] text-slate-400">Delivery Cycle</p>
                   </div>
                   <div>
-                    <p className="text-base font-bold text-[#38bdf8]">100%</p>
-                    <p className="text-[11px] text-slate-400">Responsive</p>
+                    <p className="text-base font-bold text-[#38bdf8]">Git + Docs</p>
+                    <p className="text-[11px] text-slate-400">Full Handover</p>
                   </div>
                 </div>
               </div>
@@ -548,15 +547,15 @@ export default function ServicesPage() {
                 <div className="inline-flex items-center gap-2 text-[#005a9c]">
                   <Sparkles size={15} />
                   <span className="mono-font text-xs font-semibold uppercase tracking-[0.16em]">
-                    Ready to build?
+                    Project Estimate
                   </span>
                 </div>
                 <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#071426] sm:text-3xl">
-                  Tell me what you&apos;re planning to launch.
+                  Need a tailored scope &amp; delivery plan?
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-[#43556b]">
-                  Share your requirements and I&apos;ll respond with a clear
-                  technical recommendation and next steps.
+                  Share your goals or existing URL and I&apos;ll reply with a
+                  clear technical recommendation and schedule.
                 </p>
               </div>
 
@@ -564,7 +563,7 @@ export default function ServicesPage() {
                 href="/contact"
                 className="inline-flex w-fit shrink-0 items-center gap-2.5 rounded-full bg-gradient-to-r from-[#005a9c] to-[#004478] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_24px_-6px_rgba(0,90,156,0.45)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-6px_rgba(0,90,156,0.6)]"
               >
-                Start a conversation
+                Request scope review
                 <ArrowUpRight size={16} />
               </Link>
             </div>

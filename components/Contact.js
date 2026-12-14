@@ -83,14 +83,14 @@ export default function Contact() {
           <div className="mb-4 flex items-center justify-center gap-3">
             <span className="h-[2px] w-8 rounded-full bg-[#38bdf8]" />
             <p className="mono-font text-xs font-semibold uppercase tracking-[0.2em] text-[#7dd3fc]">
-              08 / Let&apos;s connect
+              07 / Let&apos;s connect
             </p>
             <span className="h-[2px] w-8 rounded-full bg-[#38bdf8]" />
           </div>
 
           <h2 className="display-font text-3xl font-bold leading-tight sm:text-5xl">
-            Have a project in mind?{" "}
-            <span className="text-[#38bdf8]">Let&apos;s build it.</span>
+            Ready to build or{" "}
+            <span className="text-[#38bdf8]">hire an engineer?</span>
           </h2>
         </div>
 
@@ -99,16 +99,16 @@ export default function Contact() {
           {/* Contact Details */}
           <div className="pro-card-dark-static flex flex-col rounded-2xl p-6 sm:p-8">
             <p className="mono-font text-xs font-semibold uppercase tracking-[0.16em] text-[#7dd3fc]">
-              Contact information
+              Direct Channels
             </p>
 
             <h3 className="mt-3 text-2xl font-bold tracking-tight text-white">
-              Let&apos;s start a conversation.
+              Reach out anytime.
             </h3>
 
             <p className="mt-3 text-sm leading-7 text-slate-300/80">
-              Whether it&apos;s a full-time engineering role, freelance project,
-              or technical collaboration, feel free to reach out.
+              Open to full-time engineering roles, custom web builds, and
+              long-term freelance retainers. Typical reply within 24 hours.
             </p>
 
             <div className="mt-7 space-y-3">
@@ -220,7 +220,7 @@ export default function Contact() {
                 Send a message
               </p>
               <h3 className="mt-2 text-2xl font-bold tracking-tight text-white">
-                Tell me about your project.
+                Send a quick project or hiring note.
               </h3>
             </div>
 

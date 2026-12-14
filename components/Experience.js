@@ -1,4 +1,4 @@
-import { MapPin } from "lucide-react";
+import { Check, MapPin } from "lucide-react";
 
 const experiences = [
   {
@@ -9,39 +9,28 @@ const experiences = [
     company: "Risecore Technologies Pvt. Ltd.",
     location: "Lucknow, India",
     summary:
-      "Developing and maintaining full-stack web applications, custom CMS platforms, and e-commerce storefronts across frontend and backend stacks.",
-    technologies: [
-      "React.js",
-      "Next.js",
-      "JavaScript",
-      "PHP",
-      "Laravel",
-      "CodeIgniter 4",
-      "MySQL",
-      "WordPress",
-      "Magento 2",
-      "Hyvä",
-      "Tailwind CSS",
+      "Owning end-to-end delivery across production web apps, editorial publishing systems, and client commerce storefronts.",
+    highlights: [
+      "Engineered responsive React & Next.js interfaces integrated with PHP, CodeIgniter 4, and Symfony REST APIs paired with MySQL.",
+      "Customized Magento 2 storefronts with Hyvä themes and built custom WordPress / WooCommerce templates.",
+      "Delivered automated workflows including PDF invoice generation, email scheduling, and visa/editorial submission portals.",
     ],
+    focus: ["Next.js & React", "PHP · CodeIgniter 4", "Symfony", "Magento 2 / Hyvä"],
   },
   {
     period: "Sept – Nov 2024",
     status: "Training",
     isCurrent: false,
-    role: "Professional Training",
+    role: "Full Stack Trainee",
     company: "Risecore Technologies Pvt. Ltd.",
     location: "Lucknow, India",
     summary:
-      "Intensive hands-on full-stack training focused on MVC architecture, database-backed web apps, and responsive UI implementation.",
-    technologies: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "PHP",
-      "CodeIgniter 4",
-      "MySQL",
-      "Responsive UI",
+      "Completed intensive full-stack engineering training grounded in MVC architecture, clean database modeling, and responsive UI delivery.",
+    highlights: [
+      "Built MVC web modules using PHP, CodeIgniter 4, and relational MySQL queries.",
+      "Implemented semantic HTML, modern CSS, and interactive JavaScript across desktop and mobile viewports.",
     ],
+    focus: ["MVC Architecture", "CodeIgniter 4", "MySQL", "Responsive UI"],
   },
 ];
 
@@ -54,7 +43,7 @@ export default function Experience() {
           <div className="mb-4 flex items-center gap-3">
             <span className="h-[2px] w-8 rounded-full bg-[#005a9c]" />
             <p className="mono-font text-xs font-semibold uppercase tracking-[0.2em] text-[#005a9c]">
-              06 / Experience
+              05 / Experience
             </p>
           </div>
 
@@ -115,8 +104,23 @@ export default function Experience() {
                     {exp.summary}
                   </p>
 
+                  <ul className="mt-4 space-y-2">
+                    {exp.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2.5 text-sm leading-6 text-[#33465c]"
+                      >
+                        <Check
+                          size={15}
+                          className="mt-1 shrink-0 text-[#005a9c]"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
                   <div className="mt-5 flex flex-wrap gap-2 border-t border-[#e8eff7] pt-4">
-                    {exp.technologies.map((tech) => (
+                    {exp.focus.map((tech) => (
                       <span
                         key={tech}
                         className="rounded-lg border border-[#d6e4f2] bg-[#f3f6fa] px-3 py-1 text-xs font-semibold text-[#33465c]"

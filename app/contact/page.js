@@ -8,7 +8,7 @@ export const metadata = {
     absolute: "Hire Full Stack Expert in Lucknow | Contact Rajat Mishra",
   },
   description:
-    "Hire Rajat Mishra, Full Stack Developer & Expert in Lucknow, for React, Next.js, PHP, Laravel & e-commerce builds.",
+    "Hire Rajat Mishra, Full Stack Developer & Expert in Lucknow, for React, Next.js, PHP, CodeIgniter 4, Symfony & e-commerce builds.",
   keywords: [
     "Hire Full Stack Developer in Lucknow",
     "Full Stack Expert in Lucknow",
@@ -19,7 +19,7 @@ export const metadata = {
   openGraph: {
     title: "Hire Full Stack Expert in Lucknow | Contact Rajat Mishra",
     description:
-      "Hire Rajat Mishra, Full Stack Developer & Expert in Lucknow, for React, Next.js, PHP, Laravel & e-commerce builds.",
+      "Hire Rajat Mishra, Full Stack Developer & Expert in Lucknow, for React, Next.js, PHP, CodeIgniter 4, Symfony & e-commerce builds.",
     url: buildUrl("/contact"),
     siteName: "Rajat Mishra Portfolio",
     locale: "en_IN",

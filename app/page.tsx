@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import CoreStackStrip from "@/components/CoreStackStrip";
 import About from "@/components/About";
 import Approach from "@/components/Approach";
 import Services from "@/components/Services";
-import TechStack from "@/components/TechStack";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
 import WhyWorkWithMe from "@/components/WhyWorkWithMe";
@@ -24,10 +24,10 @@ export default function Home() {
       <Navbar />
       <main className="overflow-hidden">
         <Hero />
+        <CoreStackStrip />
         <About />
         <Approach />
         <Services />
-        <TechStack />
         <Projects />
         <Experience />
         <WhyWorkWithMe />

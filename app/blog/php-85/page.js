@@ -584,7 +584,7 @@ echo "Hello, " . $name . "!";
                   <p className="text-base leading-8 text-[#43556b]">
                     Think of PHP as the engine that runs the server-side part of
                     a website. Updating React components, WordPress themes, or
-                    Laravel dependencies does not automatically update that
+                    Symfony / CodeIgniter 4 dependencies does not automatically update that
                     engine. If the PHP runtime handling web requests is
                     unpatched, an attacker may trigger the flaw before
                     application protections execute.
@@ -705,7 +705,7 @@ echo "Hello, " . $name . "!";
                   title="Application updates are not runtime patches"
                   type="warning"
                 >
-                  Updating WordPress, Magento, Laravel, or a theme does not
+                  Updating WordPress, Magento, Symfony, CodeIgniter 4, or a theme does not
                   update the PHP binary itself. Always confirm the runtime
                   version serving live HTTP requests.
                 </Callout>
@@ -734,7 +734,7 @@ echo "Hello, " . $name . "!";
                 </Step>
 
                 <Step number="03" title="Check framework compatibility">
-                  Review Laravel, CodeIgniter, Magento, WordPress, Composer
+                  Review Symfony, CodeIgniter 4, Magento, WordPress, Composer
                   packages, and active PHP extensions before upgrading.
                 </Step>
 

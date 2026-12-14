@@ -47,7 +47,7 @@ export default function WhyWorkWithMe() {
             <div className="flex items-center gap-3">
               <span className="h-[2px] w-8 rounded-full bg-[#7dd3fc]" />
               <p className="mono-font text-xs font-semibold uppercase tracking-[0.2em] text-[#bae6fd]">
-                07 / Why work with me
+                06 / Why work with me
               </p>
             </div>
           </div>

@@ -1,7 +1,7 @@
 const categories = [
   {
     number: "01",
-    title: "Frontend Development",
+    title: "UI Frameworks & Styling",
     technologies: [
       "HTML5",
       "CSS3",
@@ -14,12 +14,12 @@ const categories = [
   },
   {
     number: "02",
-    title: "Backend Development",
-    technologies: ["PHP", "Laravel", "CodeIgniter 4", "REST APIs"],
+    title: "Server-Side & APIs",
+    technologies: ["PHP", "CodeIgniter 4", "Symfony", "REST APIs"],
   },
   {
     number: "03",
-    title: "CMS & E-Commerce",
+    title: "Commerce & Publishing Platforms",
     technologies: ["WordPress", "WooCommerce", "Magento 2", "Hyvä Theme", "Shopify"],
   },
   {

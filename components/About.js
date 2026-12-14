@@ -1,15 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Briefcase, Code2, Globe } from "lucide-react";
-import { projects } from "@/lib/projects";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+
+const pillars = [
+  {
+    title: "B.Tech ECE & Production Systems",
+    detail:
+      "Analytical systems foundation paired with hands-on delivery across React, Next.js, PHP, CodeIgniter 4, Symfony, and relational SQL schemas.",
+  },
+  {
+    title: "Direct Local & Remote Collaboration",
+    detail:
+      "Partnering seamlessly with local teams across Gomti Nagar / Vibhuti Khand and distributed startups worldwide.",
+  },
+];
 
 export default function About() {
-  const stats = [
-    { number: "2+", label: "Years Experience", icon: Briefcase },
-    { number: "15+", label: "Technologies", icon: Code2 },
-    { number: `${projects.length}+`, label: "Web Projects", icon: Globe },
-  ];
-
   return (
     <section
       id="about"
@@ -53,36 +59,38 @@ export default function About() {
               id="about-heading"
               className="display-font text-3xl font-bold leading-tight text-[#071426] sm:text-4xl lg:text-[2.65rem]"
             >
-              Full Stack Web Development.{" "}
-              <span className="text-[#005a9c]">Built with purpose.</span>
+              Engineering software{" "}
+              <span className="text-[#005a9c]">that scales cleanly.</span>
             </h2>
 
             <p className="mt-5 max-w-2xl text-base leading-8 text-[#43556b] sm:text-[17px]">
-              I&apos;m Rajat Mishra, a Full Stack Developer and Full Stack Expert
-              based in Lucknow, India. I engineer responsive, scalable web
-              applications using React.js, Next.js, JavaScript, PHP, Laravel,
-              CodeIgniter, and MySQL—helping businesses across Gomti Nagar,
-              Vibhuti Khand, and remote teams ship dependable digital products.
+              With a B.Tech in Electronics &amp; Communication Engineering and
+              full-time production experience in Lucknow, I bridge thoughtful
+              interface design with solid backend systems and structured MySQL
+              databases. I collaborate directly with clients across Gomti Nagar,
+              Vibhuti Khand, and remote teams worldwide to turn complex ideas
+              into reliable products.
             </p>
 
-            {/* Stats Bento */}
-            <div className="pro-card-static mt-8 grid grid-cols-1 divide-y divide-[#e4ecf5] overflow-hidden rounded-2xl sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-              {stats.map(({ number, label, icon: Icon }) => (
+            {/* Engineering Pillars */}
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {pillars.map((pillar) => (
                 <div
-                  key={label}
-                  className="flex items-center gap-4 px-5 py-5 transition-colors hover:bg-[#f3f6fa] sm:justify-center lg:px-6"
+                  key={pillar.title}
+                  className="pro-card-static rounded-2xl p-5"
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#c8ddf0] bg-[#edf4fa] text-[#005a9c]">
-                    <Icon size={19} strokeWidth={1.85} />
+                  <div className="flex items-center gap-2.5">
+                    <CheckCircle2
+                      size={17}
+                      className="shrink-0 text-[#005a9c]"
+                    />
+                    <h3 className="text-sm font-bold text-[#071426]">
+                      {pillar.title}
+                    </h3>
                   </div>
-                  <div className="min-w-0">
-                    <div className="text-2xl font-bold tracking-tight text-[#071426] sm:text-3xl">
-                      {number}
-                    </div>
-                    <p className="mt-0.5 text-xs font-medium text-[#64748b]">
-                      {label}
-                    </p>
-                  </div>
+                  <p className="mt-2.5 text-xs leading-6 text-[#43556b] sm:text-[13px]">
+                    {pillar.detail}
+                  </p>
                 </div>
               ))}
             </div>

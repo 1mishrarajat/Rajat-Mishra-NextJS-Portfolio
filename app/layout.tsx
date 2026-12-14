@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "Full Stack Developer & Expert in Lucknow building React, Next.js, PHP & Laravel web apps. View Rajat Mishra's work.",
+    "Full Stack Developer & Expert in Lucknow building React, Next.js, PHP, CodeIgniter 4 & Symfony apps. View Rajat Mishra's work.",
 
   keywords: [
     "Full Stack Developer",
@@ -42,7 +42,8 @@ export const metadata: Metadata = {
     "Rajat Mishra Full Stack Developer",
     "React Developer in Lucknow",
     "Next.js Developer in Lucknow",
-    "PHP Laravel Developer Lucknow",
+    "PHP CodeIgniter 4 Developer Lucknow",
+    "Symfony Developer Lucknow",
     "Web Developer in Lucknow",
     "Web Developer Gomti Nagar Lucknow",
     "Web Developer Vibhuti Khand Lucknow",
@@ -69,7 +70,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Rajat Mishra | Full Stack Developer & Expert in Lucknow",
     description:
-      "Full Stack Developer & Expert in Lucknow building React, Next.js, PHP & Laravel web apps. View Rajat Mishra's work.",
+      "Full Stack Developer & Expert in Lucknow building React, Next.js, PHP, CodeIgniter 4 & Symfony apps. View Rajat Mishra's work.",
     url: SITE_URL,
     siteName: "Rajat Mishra Portfolio",
     locale: "en_IN",
@@ -88,7 +89,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Rajat Mishra | Full Stack Developer & Expert in Lucknow",
     description:
-      "Full Stack Developer & Expert in Lucknow building React, Next.js, PHP & Laravel web apps. View Rajat Mishra's work.",
+      "Full Stack Developer & Expert in Lucknow building React, Next.js, PHP, CodeIgniter 4 & Symfony apps. View Rajat Mishra's work.",
     images: ["/images/projects/portfolio-showcase.webp"],
   },
 

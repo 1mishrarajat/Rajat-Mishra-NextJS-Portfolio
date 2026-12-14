@@ -7,7 +7,7 @@ const faqs = [
   {
     question: "What technologies do you use for full-stack projects?",
     answer:
-      "For frontend interfaces I primarily use React.js, Next.js, JavaScript, and Tailwind CSS. On the backend I build with PHP, Laravel, CodeIgniter 4, and MySQL, and for e-commerce/CMS I specialize in WordPress, WooCommerce, Magento 2, Hyvä theme, and Shopify.",
+      "For frontend interfaces I primarily use React.js, Next.js, JavaScript, and Tailwind CSS. On the backend I build with PHP (CodeIgniter 4 / Symfony) and MySQL, and for e-commerce/CMS I specialize in WordPress, WooCommerce, Magento 2, Hyvä theme, and Shopify.",
   },
   {
     question: "Do you work with clients in Lucknow as well as remotely?",

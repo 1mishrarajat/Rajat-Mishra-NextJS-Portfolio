@@ -59,11 +59,9 @@ export default function Hero() {
             </h1>
 
             <p className="reveal-up mt-6 max-w-xl text-base leading-7 text-[#43556b] sm:text-[17px] sm:leading-8">
-              I&apos;m Rajat Mishra, a Full Stack Developer and Full Stack Web
-              Expert in Lucknow specializing in React.js, Next.js, JavaScript,
-              PHP, Laravel, and MySQL. I build fast, scalable web applications
-              and e-commerce storefronts for startups and businesses across
-              Lucknow, including Gomti Nagar and Vibhuti Khand.
+              Designing and shipping fast React, Next.js, PHP, and e-commerce
+              applications—engineered for startups, growing businesses, and
+              remote product teams.
             </p>
 
             {/* Primary Actions */}
@@ -92,9 +90,9 @@ export default function Hero() {
               </a>
             </div>
 
-            {/* Key Metrics Strip with Curved Top Border */}
-            <div className="pro-card-static reveal-up mt-10 grid max-w-lg grid-cols-3 divide-x divide-[#e4ecf5] rounded-2xl py-4">
-              <div className="px-3 sm:px-4">
+            {/* Balanced Credibility Metrics Strip */}
+            <div className="pro-card-static reveal-up mt-9 grid max-w-md grid-cols-3 divide-x divide-[#e4ecf5] rounded-2xl py-4">
+              <div className="px-3.5 sm:px-5">
                 <p className="whitespace-nowrap text-lg font-bold tracking-tight text-[#071426] sm:text-2xl">
                   2+ yrs
                 </p>
@@ -102,7 +100,7 @@ export default function Hero() {
                   Experience
                 </p>
               </div>
-              <div className="px-3 sm:px-4">
+              <div className="px-3.5 sm:px-5">
                 <p className="whitespace-nowrap text-lg font-bold tracking-tight text-[#071426] sm:text-2xl">
                   {projects.length}+
                 </p>
@@ -110,12 +108,12 @@ export default function Hero() {
                   Live Projects
                 </p>
               </div>
-              <div className="px-3 sm:px-4">
+              <div className="px-3.5 sm:px-5">
                 <p className="whitespace-nowrap text-lg font-bold tracking-tight text-[#005a9c] sm:text-2xl">
-                  Full Stack
+                  10+
                 </p>
                 <p className="mt-0.5 text-[11px] font-medium text-[#64748b] sm:text-xs">
-                  Next.js · PHP
+                  Core Stack
                 </p>
               </div>
             </div>

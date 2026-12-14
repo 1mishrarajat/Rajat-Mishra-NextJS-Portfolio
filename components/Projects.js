@@ -7,7 +7,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react"
 import { projects } from "@/lib/projects";
 
 export default function Projects() {
-  const [projectIndex, setProjectIndex] = useState(0);
+  const initialIndex = projects.length > 4 ? 4 : 0;
+  const [projectIndex, setProjectIndex] = useState(initialIndex);
   const nextProject = () =>
     setProjectIndex((current) => (current + 1) % projects.length);
   const previousProject = () =>
@@ -43,18 +44,18 @@ export default function Projects() {
             <div className="mb-4 flex items-center gap-3">
               <span className="h-[2px] w-8 rounded-full bg-[#38bdf8]" />
               <p className="mono-font text-xs font-semibold uppercase tracking-[0.2em] text-[#7dd3fc]">
-                05 / Selected Work
+                04 / Selected Work
               </p>
             </div>
 
             <h2 className="display-font text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
-              Selected work{" "}
-              <span className="text-[#38bdf8]">shipped in production.</span>
+              Case studies{" "}
+              <span className="text-[#38bdf8]">running in production.</span>
             </h2>
 
             <p className="mt-4 text-sm leading-7 text-slate-300/80 sm:text-base">
-              Real websites, custom web applications, and e-commerce storefronts
-              built across React, Next.js, PHP, Magento, and WordPress.
+              Custom full-stack applications, multi-role portals, and retail
+              storefronts engineered from schema design to launch.
             </p>
           </div>
 

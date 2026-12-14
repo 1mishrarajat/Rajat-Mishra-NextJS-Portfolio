@@ -17,7 +17,7 @@ const pageMetadata: Record<
   experience: {
     title: "Experience | Full Stack Developer in Lucknow",
     description:
-      "2+ years of full stack engineering experience across React, Next.js, PHP, Laravel, CodeIgniter & Magento 2.",
+      "2+ years of full stack engineering experience across React, Next.js, PHP, CodeIgniter 4, Symfony & Magento 2.",
   },
 };
 
