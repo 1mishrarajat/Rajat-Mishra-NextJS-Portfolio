@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Github, Linkedin, Mail, MapPin, Send } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import ThankYouModal from "@/components/ThankYouModal";
 import { CONTACT_EMAIL, buildWhatsAppUrl } from "@/lib/contact";
 
 export default function Contact() {
@@ -16,6 +17,7 @@ export default function Contact() {
   const [isSending, setIsSending] = useState(false);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
+  const [submittedInfo, setSubmittedInfo] = useState(null);
 
   const handleChange = (e) => {
     setFormData((prev) => ({
@@ -45,11 +47,25 @@ export default function Contact() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          inquiryType: "Portfolio Inquiry",
+          timeline: "Flexible",
+          source: "Home Page (#contact)",
+        }),
       });
 
       if (!res.ok) throw new Error("API unavailable");
+      const data = await res.json();
       setStatus("success");
+      setSubmittedInfo({
+        name: name.trim(),
+        email: email.trim(),
+        subject: subject.trim(),
+        inquiryType: "Portfolio Inquiry",
+        timeline: "Flexible",
+        autoReplySent: Boolean(data?.autoReplySent),
+      });
       setFormData({ name: "", email: "", subject: "", message: "" });
     } catch {
       const mailtoLink =
@@ -349,6 +365,10 @@ export default function Contact() {
           </div>
         </div>
       </div>
+      <ThankYouModal
+        submission={submittedInfo}
+        onClose={() => setSubmittedInfo(null)}
+      />
     </section>
   );
 }

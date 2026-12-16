@@ -20,6 +20,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import ThankYouModal from "@/components/ThankYouModal";
 import { CONTACT_EMAIL, buildWhatsAppUrl } from "@/lib/contact";
 
 const emailAddress = CONTACT_EMAIL;
@@ -56,6 +57,7 @@ export default function ContactPageClient() {
   });
   const [isSending, setIsSending] = useState(false);
   const [emailStatus, setEmailStatus] = useState("");
+  const [submittedInfo, setSubmittedInfo] = useState(null);
 
   useEffect(() => {
     const serviceParam = searchParams.get("service");
@@ -87,8 +89,8 @@ export default function ContactPageClient() {
     setIsSending(true);
     setEmailStatus("");
 
-    const enrichedSubject = `[${selectedType}] ${formData.subject.trim()}`;
-    const enrichedMessage = `Inquiry Type: ${selectedType}\nTimeline: ${selectedTimeline}\n\n${formData.message.trim()}`;
+    const cleanSubject = formData.subject.trim();
+    const cleanMessage = formData.message.trim();
 
     try {
       const res = await fetch("/api/contact", {
@@ -97,14 +99,26 @@ export default function ContactPageClient() {
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
-          subject: enrichedSubject,
-          message: enrichedMessage,
+          subject: cleanSubject,
+          message: cleanMessage,
+          inquiryType: selectedType,
+          timeline: selectedTimeline,
+          source: "Contact Page (/contact)",
         }),
       });
 
       if (!res.ok) throw new Error("Request failed");
+      const data = await res.json();
 
       setEmailStatus("success");
+      setSubmittedInfo({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        subject: cleanSubject,
+        inquiryType: selectedType,
+        timeline: selectedTimeline,
+        autoReplySent: Boolean(data?.autoReplySent),
+      });
       setFormData({ name: "", email: "", subject: "", message: "" });
     } catch (error) {
       console.error("Email sending failed:", error);
@@ -623,6 +637,10 @@ export default function ContactPageClient() {
         </section>
       </main>
 
+      <ThankYouModal
+        submission={submittedInfo}
+        onClose={() => setSubmittedInfo(null)}
+      />
       <Footer />
     </>
   );
