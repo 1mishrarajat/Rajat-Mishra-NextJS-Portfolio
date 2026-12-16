@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { CONTACT_EMAIL as DEFAULT_CONTACT_EMAIL } from "@/lib/contact";
 
 export const runtime = "nodejs";
 
@@ -9,6 +10,25 @@ const escapeHtml = (str = "") =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
+
+function getSmtpConfig() {
+  const host = (process.env.SMTP_HOST || process.env.EMAIL_SMTP_HOST || "").trim();
+  const portRaw = (process.env.SMTP_PORT || process.env.EMAIL_SMTP_PORT || "587").trim();
+  const port = Number(portRaw) || 587;
+  const user = (process.env.SMTP_USER || process.env.EMAIL_SMTP_USER || "").trim();
+  const pass = (process.env.SMTP_PASS || process.env.EMAIL_SMTP_PASS || "").trim();
+  const from = (
+    process.env.SMTP_FROM ||
+    process.env.EMAIL_FROM_EMAIL ||
+    user
+  ).trim();
+  const to = (process.env.CONTACT_EMAIL || DEFAULT_CONTACT_EMAIL).trim();
+  const secureEnv = process.env.SMTP_SECURE;
+  const secure =
+    secureEnv !== undefined ? secureEnv === "true" : port === 465;
+
+  return { host, port, user, pass, from, to, secure };
+}
 
 export async function POST(request) {
   try {
@@ -22,34 +42,29 @@ export async function POST(request) {
       return Response.json({ error: "Invalid email address." }, { status: 400 });
     }
 
-    const required = [
-      "SMTP_HOST",
-      "SMTP_PORT",
-      "SMTP_USER",
-      "SMTP_PASS",
-      "SMTP_FROM",
-      "CONTACT_EMAIL",
-    ];
-    const missing = required.filter((key) => !process.env[key]);
-    if (missing.length) {
-      console.error("Missing env vars:", missing.join(", "));
-      return Response.json({ error: "Email service is not configured." }, { status: 500 });
+    const cfg = getSmtpConfig();
+    if (!cfg.host || !cfg.user || !cfg.pass || !cfg.from || !cfg.to) {
+      console.error("Missing SMTP configuration keys.");
+      return Response.json(
+        { error: "Email service is not configured." },
+        { status: 500 }
+      );
     }
 
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: Number(process.env.SMTP_PORT),
-      secure: process.env.SMTP_SECURE === "true", // false for port 587 (STARTTLS)
+      host: cfg.host,
+      port: cfg.port,
+      secure: cfg.secure,
       auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
+        user: cfg.user,
+        pass: cfg.pass,
       },
     });
 
     await transporter.sendMail({
-      from: `"Portfolio Contact" <${process.env.SMTP_FROM}>`,
-      to: process.env.CONTACT_EMAIL,
-      replyTo: `"${name.replace(/["\r\n]/g, "")}" <${email}>`,
+      from: `"Rajat Mishra Portfolio" <${cfg.from}>`,
+      to: cfg.to,
+      replyTo: `"${name.replace(/["\r\n]/g, "")}" <${email.trim()}>`,
       subject: `[Portfolio] ${subject.replace(/[\r\n]/g, " ")}`,
       text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
       html: `
@@ -64,7 +79,7 @@ export async function POST(request) {
 
     return Response.json({ success: true });
   } catch (error) {
-    console.error("SMTP error:", error);
+    console.error("SMTP error:", error?.message || error);
     return Response.json({ error: "Failed to send email." }, { status: 500 });
   }
 }

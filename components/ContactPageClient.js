@@ -540,17 +540,32 @@ export default function ContactPageClient() {
                   )}
 
                   {emailStatus === "error" && (
-                    <p
+                    <div
                       role="alert"
-                      className="rounded-xl border border-red-200 bg-red-50 p-3.5 text-center text-sm font-medium text-red-700"
+                      className="space-y-3 rounded-xl border border-red-200 bg-red-50 p-4 text-center text-sm font-medium text-red-700"
                     >
-                      Email service could not deliver right now. Please reach me
-                      directly at{" "}
-                      <a href={`mailto:${emailAddress}`} className="underline">
-                        {emailAddress}
-                      </a>
-                      .
-                    </p>
+                      <p>
+                        Email service could not deliver right now. You can reach
+                        me directly at{" "}
+                        <a href={`mailto:${emailAddress}`} className="underline">
+                          {emailAddress}
+                        </a>
+                        .
+                      </p>
+                      <div className="flex flex-wrap justify-center gap-2.5">
+                        <a
+                          href={`mailto:${emailAddress}?subject=${encodeURIComponent(
+                            `[${selectedType}] ${formData.subject.trim() || "Portfolio Inquiry"}`
+                          )}&body=${encodeURIComponent(
+                            `Name: ${formData.name}\nEmail: ${formData.email}\nTimeline: ${selectedTimeline}\n\n${formData.message}`
+                          )}`}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#005a9c] shadow-2xs ring-1 ring-[#c8ddf0] hover:bg-[#edf4fa]"
+                        >
+                          <Mail size={13} />
+                          Open in Email App
+                        </a>
+                      </div>
+                    </div>
                   )}
                 </form>
               </div>
